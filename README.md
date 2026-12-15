@@ -5,6 +5,7 @@ It is built with the **MVC pattern** (Node.js + Express controllers, EJS + **Boo
 
 Planning documents are in the repository root: ERD, class diagram, activity diagrams, and user stories.
 The class diagram as implemented is in **[docs/class-diagram.md](docs/class-diagram.md)**.
+The full design and implementation document (companion to the SRS) is **[docs/Implementation_Online_Faculty_Staff_Directory.pdf](docs/Implementation_Online_Faculty_Staff_Directory.pdf)**.
 
 > **Demo data:** the six universities are real Egyptian universities: ECU, AUC, Badr University in Cairo, Cairo University, Ain Shams University and AAST.
 > Dr. Reem Aliraqi (Teaching Assistant, Software Engineering, ECU) is listed by the project team. Every other faculty member is a sample entry, and all emails use `example.edu` addresses.
