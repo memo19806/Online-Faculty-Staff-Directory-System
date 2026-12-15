@@ -9,7 +9,7 @@
       <div class="input-group input-group-lg search-input">
         <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
         <label class="visually-hidden" for="q">Search by name</label>
-        <input class="form-control" type="search" id="q" name="q" value="<%= details.name %>" placeholder="Search by name, e.g. Haddad" autocomplete="off" maxlength="100">
+        <input class="form-control" type="search" id="q" name="q" value="<%= details.name %>" placeholder="Search by name, e.g. Reem Aliraqi" data-placeholder-short="Name, e.g. Reem Aliraqi" autocomplete="off" maxlength="100">
         <button class="btn btn-search" type="submit">Search</button>
       </div>
       <% ['university','department','course','expertise','interest'].forEach(k => { if (details[k]) { %>

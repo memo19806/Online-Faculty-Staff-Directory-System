@@ -12,8 +12,9 @@ beforeAll(() => { ({ app, ids } = setup()); });
 const names = (details) => FacultyManager.search(new SearchDetails(details)).results.map((f) => f.name);
 
 test('US-11: search by name, partial and case-insensitive', () => {
-  expect(names({ name: 'haddad' })).toEqual(['Dr. Amira Haddad']);
-  expect(names({ name: 'Han' })).toEqual(expect.arrayContaining(['Dr. Hana Kato', 'Dr. Hannah Becker']));
+  expect(names({ name: 'aliraqi' })).toEqual(['Dr. Reem Aliraqi']);
+  expect(names({ name: 'REEM' })).toEqual(['Dr. Reem Aliraqi']);
+  expect(names({ name: 'Fa' })).toEqual(expect.arrayContaining(['Dr. Ahmed Fathy', 'Dr. Laila Farouk', 'Dr. Farida Hegazy']));
 });
 
 test('US-11: LIKE wildcards in the search box are treated literally', () => {
@@ -22,47 +23,46 @@ test('US-11: LIKE wildcards in the search box are treated literally', () => {
 });
 
 test('US-12: filter by university', () => {
-  const r = FacultyManager.search(new SearchDetails({ university: ids.uni['Eastfield College'] }));
-  expect(r.total).toBe(8);
-  expect(r.results.every((f) => f.universityName === 'Eastfield College')).toBe(true);
+  const r = FacultyManager.search(new SearchDetails({ university: ids.uni.ECU }));
+  expect(r.total).toBe(6);
+  expect(r.results.every((f) => f.universityName === 'Egyptian Chinese University (ECU)')).toBe(true);
 });
 
 test('US-13: filter by department', () => {
-  expect(names({ department: ids.dept['Riverside Institute of Technology|Physics'] }).sort())
-    .toEqual(['Dr. Sofia Marchetti', 'Prof. Daniel Adeyemi']);
+  expect(names({ department: ids.dept['ECU|Software Engineering'] }).sort())
+    .toEqual(['Dr. Ahmed Fathy', 'Dr. Mona Saleh', 'Dr. Reem Aliraqi']);
 });
 
 test('US-14: filter by course taught', () => {
-  expect(names({ course: ids.course['Machine Learning'] }).sort()).toEqual(['Dr. Amira Haddad', 'Dr. Yuki Tanaka']);
+  expect(names({ course: ids.course['Machine Learning'] }).sort()).toEqual(['Dr. Nour Elhamy', 'Prof. Hesham Abdelrahman']);
 });
 
 test('US-15: filter by expertise', () => {
-  expect(names({ expertise: ids.exp['Cybersecurity'] }).sort()).toEqual(['Dr. Marcus Lindqvist', 'Dr. Omar Farouk', 'Dr. Sana Rahimi']);
+  expect(names({ expertise: ids.exp['Cybersecurity'] }).sort()).toEqual(['Dr. Mostafa Elsayed', 'Dr. Sherif Gaber', 'Dr. Youssef Ragheb']);
 });
 
 test('US-16: filter by professional interest', () => {
-  expect(names({ interest: ids.int['Sustainability'] }).sort()).toEqual(['Dr. Lucas Brennan', 'Dr. Priya Raman', 'Prof. Rajesh Iyer']);
+  expect(names({ interest: ids.int['Sustainability'] }).sort()).toEqual(['Dr. Amr Sabry', 'Dr. Karim Mansour', 'Prof. Mahmoud Ezzat']);
 });
 
 test('US-17: combine several criteria (AND)', () => {
-  expect(names({ expertise: ids.exp['Cybersecurity'], university: ids.uni['Northgate University'] }).sort())
-    .toEqual(['Dr. Marcus Lindqvist', 'Dr. Sana Rahimi']);
-  expect(names({ name: 'sana', expertise: ids.exp['Cybersecurity'], course: ids.course['Computer Networks'], interest: ids.int['STEM Outreach'] }))
-    .toEqual(['Dr. Sana Rahimi']);
+  expect(names({ expertise: ids.exp['Cybersecurity'], university: ids.uni.AAST })).toEqual(['Dr. Youssef Ragheb']);
+  expect(names({ name: 'mona', expertise: ids.exp['Software Architecture'], course: ids.course['Software Project Management'], interest: ids.int['Online Learning'] }))
+    .toEqual(['Dr. Mona Saleh']);
 });
 
 test('US-17: combined filters work through the web page, with removable chips', async () => {
-  const res = await request(app).get(`/directory?q=a&university=${ids.uni['Northgate University']}&expertise=${ids.exp['Data Science']}`);
+  const res = await request(app).get(`/directory?q=a&university=${ids.uni.ECU}&expertise=${ids.exp['Software Architecture']}`);
   expect(res.status).toBe(200);
-  expect(res.text).toContain('Dr. Amira Haddad');
-  expect(res.text).toContain('Dr. Kwame Mensah');
-  expect(res.text).not.toContain('Dr. Arjun Mehta'); // Data Science, but Eastfield
-  expect(res.text).toContain('Remove filter University: Northgate University');
-  expect(res.text).toContain('Remove filter Expertise: Data Science');
+  expect(res.text).toContain('Dr. Ahmed Fathy');
+  expect(res.text).toContain('Dr. Mona Saleh');
+  expect(res.text).not.toContain('Dr. Dina Kamal'); // Software Architecture, but Cairo University
+  expect(res.text).toContain('Remove filter University: Egyptian Chinese University (ECU)');
+  expect(res.text).toContain('Remove filter Expertise: Software Architecture');
 });
 
 test('US-18: a clear "No results found" message when nothing matches', async () => {
-  const res = await request(app).get(`/directory?q=haddad&university=${ids.uni['Eastfield College']}`);
+  const res = await request(app).get(`/directory?q=aliraqi&university=${ids.uni.AUC}`);
   expect(res.status).toBe(200);
   expect(res.text).toContain('No results found');
   expect(res.text).toContain('Show all faculty');

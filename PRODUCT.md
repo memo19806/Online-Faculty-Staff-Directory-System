@@ -35,7 +35,7 @@ Course project. Planning artifacts in the repository: ERD, class diagram, two ac
 
 ## Evidence on Hand
 
-No real faculty data. All seeded universities, departments and people are fictional sample data and must be labeled as such; do not present them as real institutions or people.
+Demo data for a course presentation. The universities are real Egyptian universities (ECU, AUC, Badr University in Cairo, Cairo University, Ain Shams University, AAST). Dr. Reem Aliraqi (Teaching Assistant, Software Engineering, ECU) is listed at the team's request; her courses and contact details are not known, so none were invented. All other faculty are invented sample entries with example.edu emails and no phone numbers, and the footer labels listings as sample entries rather than official records.
 
 ## Product Principles
 

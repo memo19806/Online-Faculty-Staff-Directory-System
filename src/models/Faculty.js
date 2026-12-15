@@ -41,7 +41,7 @@ class Faculty {
   /** Up to two initials for the avatar shown when there is no photo. */
   get initials() {
     const parts = this.name
-      .replace(/^(dr|prof|professor|mr|mrs|ms)\.?\s+/i, '')
+      .replace(/^(dr|prof|professor|eng|mr|mrs|ms)\.?\s+/i, '')
       .split(/\s+/)
       .filter(Boolean);
     if (parts.length === 0) return '?';

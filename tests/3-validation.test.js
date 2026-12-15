@@ -12,16 +12,16 @@ beforeAll(() => { ({ app, ids } = setup()); });
 const valid = () => ({
   name: 'Dr. New Person',
   designation: 'Lecturer',
-  email: 'new.person@eastfield.example.edu',
+  email: 'new.person@auc.example.edu',
   phoneNumber: '',
-  departmentId: ids.dept['Eastfield College|History'],
+  departmentId: ids.dept['AUC|History'],
 });
 
 test('accepts a complete, unique record and normalises it', () => {
-  const r = validate({ ...valid(), name: '  Dr.  New   Person ', email: 'New.Person@Eastfield.example.edu' });
+  const r = validate({ ...valid(), name: '  Dr.  New   Person ', email: 'New.Person@AUC.example.edu' });
   expect(r.valid).toBe(true);
   expect(r.data.name).toBe('Dr. New Person');
-  expect(r.data.email).toBe('new.person@eastfield.example.edu');
+  expect(r.data.email).toBe('new.person@auc.example.edu');
 });
 
 test.each([
@@ -53,22 +53,22 @@ test('phone must have 7 to 15 digits when given', () => {
 });
 
 test('rejects a duplicate email (case-insensitive)', () => {
-  const r = validate({ ...valid(), email: 'AMIRA.HADDAD@northgate.example.edu' });
+  const r = validate({ ...valid(), email: 'AHMED.FATHY@ecu.example.edu' });
   expect(r.errors.email).toContain('already uses this email');
 });
 
 test('rejects the same name twice in one department', () => {
-  const r = validate({ ...valid(), name: 'dr. amira haddad', departmentId: ids.dept['Northgate University|Computer Science'] });
+  const r = validate({ ...valid(), name: 'dr. ahmed fathy', departmentId: ids.dept['ECU|Software Engineering'] });
   expect(r.errors.name).toContain('already listed in this department');
 });
 
 test('the same name in a different department is allowed', () => {
-  const r = validate({ ...valid(), name: 'Dr. Amira Haddad' });
+  const r = validate({ ...valid(), name: 'Dr. Ahmed Fathy' });
   expect(r.errors.name).toBeUndefined();
 });
 
 test('updating a record does not flag itself as a duplicate', () => {
-  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Amira Haddad');
+  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Ahmed Fathy');
   const r = validate(
     { name: f.name, designation: f.designation, email: f.email, departmentId: f.departmentId },
     { excludeId: f.facultyId }

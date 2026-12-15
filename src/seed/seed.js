@@ -1,35 +1,40 @@
 'use strict';
 
 /**
- * Fictional sample data. Every university, department and person here is
- * invented for demonstration; none refers to a real institution or person.
+ * Demo data for the course presentation.
+ * The universities are real Egyptian universities. Dr. Reem Aliraqi is listed
+ * as given by the project team; every other faculty member is an invented
+ * sample entry. Emails use example.edu domains, and no phone numbers are seeded.
  */
 const { getDb } = require('../config/database');
 const Admin = require('../models/Admin');
 const FacultyManager = require('../models/FacultyManager');
 
+// code → [full name, email domain, departments]
 const UNIVERSITIES = {
-  'Northgate University': ['Computer Science', 'Mathematics', 'Biology', 'English Literature'],
-  'Riverside Institute of Technology': ['Computer Science', 'Electrical Engineering', 'Mechanical Engineering', 'Physics'],
-  'Eastfield College': ['Business Administration', 'Psychology', 'History', 'Mathematics'],
+  ECU: ['Egyptian Chinese University (ECU)', 'ecu.example.edu', ['Software Engineering', 'Computer Science', 'Mechatronics Engineering', 'Business Administration']],
+  AUC: ['The American University in Cairo (AUC)', 'auc.example.edu', ['Computer Science and Engineering', 'Psychology', 'History']],
+  BUC: ['Badr University in Cairo (BUC)', 'buc.example.edu', ['Computer Science', 'Electrical Engineering', 'Business Administration']],
+  CU: ['Cairo University (CU)', 'cu.example.edu', ['Computer Science', 'Electrical Engineering', 'Mechanical Engineering', 'Physics']],
+  ASU: ['Ain Shams University (ASU)', 'asu.example.edu', ['Computer Science', 'Mathematics', 'English Literature', 'Psychology']],
+  AAST: ['Arab Academy for Science, Technology & Maritime Transport (AAST)', 'aast.example.edu', ['Computer Engineering', 'Electrical Engineering', 'Mechanical Engineering', 'Business Administration']],
 };
 
 const COURSES = [
   'Introduction to Programming', 'Data Structures', 'Database Systems', 'Software Engineering',
+  'Software Testing', 'Software Requirements Engineering', 'Software Project Management',
   'Machine Learning', 'Computer Networks', 'Operating Systems', 'Calculus I', 'Linear Algebra',
-  'Probability and Statistics', 'Cell Biology', 'Genetics', 'Ecology', 'Modern Poetry',
-  'Academic Writing', 'Circuit Analysis', 'Signals and Systems', 'Thermodynamics', 'Fluid Mechanics',
-  'Quantum Mechanics', 'Classical Mechanics', 'Principles of Marketing', 'Financial Accounting',
-  'Organizational Behavior', 'Cognitive Psychology', 'Research Methods', 'World History',
-  'History of the Middle East',
+  'Probability and Statistics', 'Ecology', 'Modern Poetry', 'Academic Writing', 'Circuit Analysis',
+  'Signals and Systems', 'Thermodynamics', 'Fluid Mechanics', 'Quantum Mechanics', 'Classical Mechanics',
+  'Principles of Marketing', 'Financial Accounting', 'Organizational Behavior', 'Cognitive Psychology',
+  'Research Methods', 'History of the Middle East',
 ];
 
 const EXPERTISE = [
   'Artificial Intelligence', 'Cybersecurity', 'Data Science', 'Human-Computer Interaction',
-  'Software Architecture', 'Number Theory', 'Applied Statistics', 'Molecular Biology',
-  'Environmental Science', 'Victorian Literature', 'Power Systems', 'Robotics', 'Renewable Energy',
-  'Condensed Matter Physics', 'Entrepreneurship', 'Finance', 'Clinical Psychology',
-  'Developmental Psychology', 'Medieval History', 'Embedded Systems',
+  'Software Architecture', 'Number Theory', 'Applied Statistics', 'Victorian Literature', 'Power Systems',
+  'Robotics', 'Renewable Energy', 'Condensed Matter Physics', 'Entrepreneurship', 'Finance',
+  'Clinical Psychology', 'Developmental Psychology', 'Medieval History', 'Embedded Systems',
 ];
 
 const INTERESTS = [
@@ -38,55 +43,51 @@ const INTERESTS = [
   'Scientific Communication',
 ];
 
-// [name, designation, university, department, phone, courses[], expertise[], interests[]]
+// [name, designation, university code, department, courses[], expertise[], interests[], email?]
 const FACULTY = [
-  ['Dr. Amira Haddad', 'Associate Professor', 'Northgate University', 'Computer Science', '+1 555 010 2101', ['Machine Learning', 'Data Structures'], ['Artificial Intelligence', 'Data Science'], ['Ethics in Technology', 'Student Mentoring']],
-  ['Prof. Leon Okafor', 'Professor', 'Northgate University', 'Computer Science', '+1 555 010 2102', ['Software Engineering', 'Database Systems'], ['Software Architecture'], ['Open Source', 'Industry Partnerships']],
-  ['Dr. Sana Rahimi', 'Lecturer', 'Northgate University', 'Computer Science', '+1 555 010 2103', ['Introduction to Programming', 'Computer Networks'], ['Cybersecurity'], ['STEM Outreach', 'Online Learning']],
-  ['Dr. Marcus Lindqvist', 'Assistant Professor', 'Northgate University', 'Computer Science', '', ['Operating Systems'], ['Embedded Systems', 'Cybersecurity'], ['Open Source']],
-  ['Prof. Elena Petrova', 'Professor', 'Northgate University', 'Mathematics', '+1 555 010 2201', ['Linear Algebra', 'Calculus I'], ['Number Theory'], ['Student Mentoring', 'Scientific Communication']],
-  ['Dr. Kwame Mensah', 'Senior Lecturer', 'Northgate University', 'Mathematics', '+1 555 010 2202', ['Probability and Statistics'], ['Applied Statistics', 'Data Science'], ['Interdisciplinary Research']],
-  ['Dr. Tomas Vega', 'Assistant Professor', 'Northgate University', 'Biology', '+1 555 010 2301', ['Genetics', 'Cell Biology'], ['Molecular Biology'], ['Scientific Communication']],
-  ['Dr. Priya Raman', 'Associate Professor', 'Northgate University', 'Biology', '+1 555 010 2302', ['Ecology'], ['Environmental Science'], ['Sustainability', 'Public Policy']],
-  ['Prof. Hugh Ashworth', 'Professor', 'Northgate University', 'English Literature', '+1 555 010 2401', ['Modern Poetry'], ['Victorian Literature'], ['Online Learning']],
-  ['Dr. Ines Moreau', 'Lecturer', 'Northgate University', 'English Literature', '', ['Academic Writing', 'Modern Poetry'], ['Victorian Literature'], ['Student Mentoring']],
-  ['Dr. Yuki Tanaka', 'Associate Professor', 'Riverside Institute of Technology', 'Computer Science', '+1 555 020 3101', ['Machine Learning', 'Software Engineering'], ['Artificial Intelligence', 'Robotics'], ['Industry Partnerships']],
-  ['Dr. Omar Farouk', 'Assistant Professor', 'Riverside Institute of Technology', 'Computer Science', '+1 555 020 3102', ['Computer Networks', 'Operating Systems'], ['Cybersecurity'], ['Ethics in Technology', 'Open Source']],
-  ['Dr. Grace Whitfield', 'Lecturer', 'Riverside Institute of Technology', 'Computer Science', '+1 555 020 3103', ['Introduction to Programming', 'Database Systems'], ['Human-Computer Interaction'], ['STEM Outreach']],
-  ['Prof. Rajesh Iyer', 'Professor', 'Riverside Institute of Technology', 'Electrical Engineering', '+1 555 020 3201', ['Circuit Analysis', 'Signals and Systems'], ['Power Systems', 'Renewable Energy'], ['Sustainability', 'Industry Partnerships']],
-  ['Dr. Fatima Zahra Benali', 'Associate Professor', 'Riverside Institute of Technology', 'Electrical Engineering', '+1 555 020 3202', ['Signals and Systems'], ['Embedded Systems'], ['STEM Outreach', 'Student Mentoring']],
-  ['Dr. Lucas Brennan', 'Senior Lecturer', 'Riverside Institute of Technology', 'Mechanical Engineering', '+1 555 020 3301', ['Thermodynamics', 'Fluid Mechanics'], ['Renewable Energy'], ['Sustainability']],
-  ['Dr. Mei Lin Chou', 'Assistant Professor', 'Riverside Institute of Technology', 'Mechanical Engineering', '', ['Fluid Mechanics'], ['Robotics'], ['Interdisciplinary Research']],
-  ['Prof. Daniel Adeyemi', 'Professor', 'Riverside Institute of Technology', 'Physics', '+1 555 020 3401', ['Quantum Mechanics'], ['Condensed Matter Physics'], ['Scientific Communication']],
-  ['Dr. Sofia Marchetti', 'Lecturer', 'Riverside Institute of Technology', 'Physics', '+1 555 020 3402', ['Classical Mechanics', 'Calculus I'], ['Condensed Matter Physics'], ['Online Learning', 'STEM Outreach']],
-  ['Prof. Nadia Hussein', 'Professor', 'Eastfield College', 'Business Administration', '+1 555 030 4101', ['Principles of Marketing'], ['Entrepreneurship'], ['Industry Partnerships', 'Student Mentoring']],
-  ['Dr. Victor Almeida', 'Associate Professor', 'Eastfield College', 'Business Administration', '+1 555 030 4102', ['Financial Accounting', 'Organizational Behavior'], ['Finance'], ['Public Policy']],
-  ['Dr. Hannah Becker', 'Assistant Professor', 'Eastfield College', 'Psychology', '+1 555 030 4201', ['Cognitive Psychology', 'Research Methods'], ['Developmental Psychology'], ['Online Learning']],
-  ['Dr. Samuel Osei', 'Senior Lecturer', 'Eastfield College', 'Psychology', '+1 555 030 4202', ['Research Methods'], ['Clinical Psychology', 'Applied Statistics'], ['Interdisciplinary Research', 'Public Policy']],
-  ['Dr. Hana Kato', 'Senior Lecturer', 'Eastfield College', 'History', '+1 555 030 4301', ['World History'], ['Medieval History'], ['Scientific Communication']],
-  ['Prof. Yusuf Demir', 'Professor', 'Eastfield College', 'History', '+1 555 030 4302', ['History of the Middle East', 'World History'], ['Medieval History'], ['Public Policy', 'Student Mentoring']],
-  ['Dr. Laila Nasser', 'Lecturer', 'Eastfield College', 'Mathematics', '+1 555 030 4401', ['Calculus I', 'Probability and Statistics'], ['Applied Statistics'], ['STEM Outreach']],
-  ['Dr. Arjun Mehta', 'Teaching Assistant', 'Eastfield College', 'Mathematics', '', ['Linear Algebra'], ['Data Science'], ['Online Learning']],
+  ['Dr. Reem Aliraqi', 'Teaching Assistant', 'ECU', 'Software Engineering', [], [], []],
+  ['Dr. Ahmed Fathy', 'Associate Professor', 'ECU', 'Software Engineering', ['Software Engineering', 'Software Testing'], ['Software Architecture'], ['Industry Partnerships', 'Student Mentoring']],
+  ['Dr. Mona Saleh', 'Lecturer', 'ECU', 'Software Engineering', ['Software Requirements Engineering', 'Software Project Management'], ['Software Architecture', 'Human-Computer Interaction'], ['Online Learning']],
+  ['Prof. Hossam Eldin Nabil', 'Professor', 'ECU', 'Computer Science', ['Data Structures', 'Database Systems'], ['Data Science'], ['Interdisciplinary Research']],
+  ['Dr. Karim Mansour', 'Assistant Professor', 'ECU', 'Mechatronics Engineering', ['Thermodynamics'], ['Robotics', 'Embedded Systems'], ['Sustainability', 'STEM Outreach']],
+  ['Dr. Yasmine Adel', 'Lecturer', 'ECU', 'Business Administration', ['Principles of Marketing'], ['Entrepreneurship'], ['Industry Partnerships']],
+  ['Dr. Nour Elhamy', 'Associate Professor', 'AUC', 'Computer Science and Engineering', ['Machine Learning', 'Introduction to Programming'], ['Artificial Intelligence', 'Data Science'], ['Ethics in Technology']],
+  ['Dr. Sherif Gaber', 'Assistant Professor', 'AUC', 'Computer Science and Engineering', ['Computer Networks', 'Operating Systems'], ['Cybersecurity'], ['Open Source']],
+  ['Dr. Laila Farouk', 'Associate Professor', 'AUC', 'Psychology', ['Cognitive Psychology', 'Research Methods'], ['Developmental Psychology'], ['Public Policy']],
+  ['Prof. Tarek Zaki', 'Professor', 'AUC', 'History', ['History of the Middle East'], ['Medieval History'], ['Scientific Communication']],
+  ['Dr. Mai Hassan', 'Lecturer', 'BUC', 'Computer Science', ['Introduction to Programming', 'Software Engineering'], ['Human-Computer Interaction'], ['STEM Outreach', 'Student Mentoring']],
+  ['Dr. Omar Shawky', 'Assistant Professor', 'BUC', 'Electrical Engineering', ['Circuit Analysis'], ['Power Systems'], ['Industry Partnerships']],
+  ['Prof. Rania Mostafa', 'Professor', 'BUC', 'Business Administration', ['Financial Accounting', 'Organizational Behavior'], ['Finance'], ['Public Policy']],
+  ['Prof. Hesham Abdelrahman', 'Professor', 'CU', 'Computer Science', ['Machine Learning', 'Database Systems'], ['Artificial Intelligence'], ['Interdisciplinary Research', 'Student Mentoring']],
+  ['Dr. Dina Kamal', 'Associate Professor', 'CU', 'Computer Science', ['Software Engineering', 'Data Structures'], ['Software Architecture'], ['Open Source']],
+  ['Prof. Mahmoud Ezzat', 'Professor', 'CU', 'Electrical Engineering', ['Circuit Analysis', 'Signals and Systems'], ['Power Systems', 'Renewable Energy'], ['Sustainability', 'Industry Partnerships']],
+  ['Dr. Amr Sabry', 'Assistant Professor', 'CU', 'Mechanical Engineering', ['Fluid Mechanics', 'Thermodynamics'], ['Renewable Energy'], ['Sustainability']],
+  ['Dr. Hoda Ragab', 'Associate Professor', 'CU', 'Physics', ['Quantum Mechanics', 'Classical Mechanics'], ['Condensed Matter Physics'], ['Scientific Communication']],
+  ['Dr. Mostafa Elsayed', 'Associate Professor', 'ASU', 'Computer Science', ['Computer Networks'], ['Cybersecurity'], ['Ethics in Technology']],
+  ['Eng. Salma Youssef', 'Teaching Assistant', 'ASU', 'Computer Science', ['Introduction to Programming'], ['Data Science'], ['Online Learning']],
+  ['Prof. Samir Hamdy', 'Professor', 'ASU', 'Mathematics', ['Linear Algebra', 'Calculus I'], ['Number Theory'], ['Student Mentoring']],
+  ['Dr. Nadia Fawzy', 'Lecturer', 'ASU', 'English Literature', ['Academic Writing', 'Modern Poetry'], ['Victorian Literature'], ['Online Learning']],
+  ['Dr. Heba Lotfy', 'Assistant Professor', 'ASU', 'Psychology', ['Research Methods'], ['Clinical Psychology', 'Applied Statistics'], ['Public Policy']],
+  ['Dr. Youssef Ragheb', 'Associate Professor', 'AAST', 'Computer Engineering', ['Operating Systems', 'Computer Networks'], ['Cybersecurity', 'Embedded Systems'], ['Industry Partnerships']],
+  ['Dr. Aya Soliman', 'Assistant Professor', 'AAST', 'Computer Engineering', ['Data Structures'], ['Artificial Intelligence', 'Robotics'], ['STEM Outreach']],
+  ['Prof. Adel Shoukry', 'Professor', 'AAST', 'Electrical Engineering', ['Signals and Systems'], ['Power Systems'], ['Scientific Communication']],
+  ['Dr. Ibrahim Nassar', 'Lecturer', 'AAST', 'Mechanical Engineering', ['Fluid Mechanics'], ['Robotics'], ['Interdisciplinary Research']],
+  ['Dr. Farida Hegazy', 'Assistant Professor', 'AAST', 'Business Administration', ['Principles of Marketing', 'Probability and Statistics'], ['Entrepreneurship', 'Finance'], ['Industry Partnerships']],
 ];
 
-function emailFor(name, university) {
-  const domain = {
-    'Northgate University': 'northgate.example.edu',
-    'Riverside Institute of Technology': 'riverside-tech.example.edu',
-    'Eastfield College': 'eastfield.example.edu',
-  }[university];
-  const parts = name.replace(/^(Dr|Prof)\.\s+/, '').toLowerCase().split(/\s+/);
-  return `${parts[0]}.${parts[parts.length - 1]}@${domain}`;
+function emailFor(name, code) {
+  const parts = name.replace(/^(Dr|Prof|Eng)\.\s+/, '').toLowerCase().split(/\s+/);
+  return `${parts[0]}.${parts[parts.length - 1]}@${UNIVERSITIES[code][1]}`;
 }
 
 function seed({ withAdmin = true } = {}) {
   const db = getDb();
   const ids = { uni: {}, dept: {}, course: {}, exp: {}, int: {} };
   db.transaction(() => {
-    for (const [uni, depts] of Object.entries(UNIVERSITIES)) {
-      ids.uni[uni] = db.prepare('INSERT INTO university (name) VALUES (?)').run(uni).lastInsertRowid;
+    for (const [code, [uniName, , depts]] of Object.entries(UNIVERSITIES)) {
+      ids.uni[code] = db.prepare('INSERT INTO university (name) VALUES (?)').run(uniName).lastInsertRowid;
       for (const d of depts) {
-        ids.dept[`${uni}|${d}`] = db.prepare('INSERT INTO department (university_id, name) VALUES (?, ?)').run(ids.uni[uni], d).lastInsertRowid;
+        ids.dept[`${code}|${d}`] = db.prepare('INSERT INTO department (university_id, name) VALUES (?, ?)').run(ids.uni[code], d).lastInsertRowid;
       }
     }
     COURSES.forEach((c) => { ids.course[c] = db.prepare('INSERT INTO course (name) VALUES (?)').run(c).lastInsertRowid; });
@@ -94,13 +95,13 @@ function seed({ withAdmin = true } = {}) {
     INTERESTS.forEach((i) => { ids.int[i] = db.prepare('INSERT INTO professional_interest (name) VALUES (?)').run(i).lastInsertRowid; });
   })();
 
-  for (const [name, designation, uni, dept, phone, courses, expertise, interests] of FACULTY) {
+  for (const [name, designation, code, dept, courses, expertise, interests] of FACULTY) {
     FacultyManager.add({
       name,
       designation,
-      email: emailFor(name, uni),
-      phoneNumber: phone,
-      departmentId: ids.dept[`${uni}|${dept}`],
+      email: emailFor(name, code),
+      phoneNumber: '',
+      departmentId: ids.dept[`${code}|${dept}`],
       courseIds: courses.map((c) => ids.course[c]),
       expertiseIds: expertise.map((e) => ids.exp[e]),
       interestIds: interests.map((i) => ids.int[i]),
@@ -116,11 +117,11 @@ function seedIfEmpty() {
   const n = getDb().prepare('SELECT COUNT(*) AS n FROM university').get().n;
   if (n === 0) {
     seed();
-    console.log('Seeded fictional sample data.');
+    console.log('Seeded demo data.');
   }
 }
 
-module.exports = { seed, seedIfEmpty, FACULTY };
+module.exports = { seed, seedIfEmpty, FACULTY, UNIVERSITIES };
 
 if (require.main === module) {
   seedIfEmpty();

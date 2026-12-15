@@ -3,7 +3,7 @@ const createApp = require('../src/app');
 const { getDb } = require('../src/config/database');
 const { seed } = require('../src/seed/seed');
 
-/** Fresh in-memory database with the fictional sample data and an app. */
+/** Fresh in-memory database with the demo data and an app. */
 function setup() {
   getDb();
   const ids = seed();

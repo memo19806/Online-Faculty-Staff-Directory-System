@@ -22,9 +22,9 @@ function newFaculty(overrides = {}) {
     _csrf: csrf,
     name: 'Dr. Test Person',
     designation: 'Lecturer',
-    email: 'test.person@northgate.example.edu',
-    phoneNumber: '+1 555 010 9999',
-    departmentId: String(ids.dept['Northgate University|Computer Science']),
+    email: 'test.person@ecu.example.edu',
+    phoneNumber: '+20 2 2345 6789',
+    departmentId: String(ids.dept['ECU|Software Engineering']),
     ...overrides,
   };
 }
@@ -33,7 +33,7 @@ test('US-4: list shows all registered faculty with a count', async () => {
   const res = await agent.get('/admin/faculty');
   expect(res.status).toBe(200);
   expect(res.text).toContain(`<strong class="tnum">${FacultyManager.count()}</strong> faculty members`);
-  expect(res.text).toContain('Dr. Amira Haddad');
+  expect(res.text).toContain('Prof. Adel Shoukry');
 });
 
 test('US-3: add a faculty member with courses, expertise and interests', async () => {
@@ -60,7 +60,7 @@ test('US-3: photo upload is stored and shown', async () => {
   // 1x1 transparent PNG
   fs.writeFileSync(png, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64'));
   const res = await agent.post('/admin/faculty')
-    .field(newFaculty({ name: 'Dr. Photo Person', email: 'photo.person@northgate.example.edu' }))
+    .field(newFaculty({ name: 'Dr. Photo Person', email: 'photo.person@ecu.example.edu' }))
     .attach('photo', png, { contentType: 'image/png' });
   expect(res.status).toBe(302);
   const saved = FacultyManager.getById(Number(res.headers.location.split('/').pop()));
@@ -69,19 +69,19 @@ test('US-3: photo upload is stored and shown', async () => {
 
 test('US-3: a non-image upload is rejected with a clear error', async () => {
   const res = await agent.post('/admin/faculty')
-    .field(newFaculty({ name: 'Dr. Bad Upload', email: 'bad.upload@northgate.example.edu' }))
+    .field(newFaculty({ name: 'Dr. Bad Upload', email: 'bad.upload@ecu.example.edu' }))
     .attach('photo', Buffer.from('not an image'), { filename: 'notes.txt', contentType: 'text/plain' });
   expect(res.status).toBe(422);
   expect(res.text).toContain('Photo must be a JPEG, PNG or WebP image.');
 });
 
 test('US-5: view the complete profile of a faculty member', async () => {
-  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Amira Haddad');
+  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Ahmed Fathy');
   const res = await agent.get(`/admin/faculty/${f.facultyId}`);
   expect(res.status).toBe(200);
-  expect(res.text).toContain('amira.haddad@northgate.example.edu');
-  expect(res.text).toContain('Machine Learning');
-  expect(res.text).toContain('Northgate University');
+  expect(res.text).toContain('ahmed.fathy@ecu.example.edu');
+  expect(res.text).toContain('Software Testing');
+  expect(res.text).toContain('Egyptian Chinese University (ECU)');
 });
 
 test('US-5: unknown id returns 404', async () => {
@@ -90,15 +90,15 @@ test('US-5: unknown id returns 404', async () => {
 });
 
 test('US-6: update details and links', async () => {
-  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Sana Rahimi');
+  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Mona Saleh');
   const edit = await agent.get(`/admin/faculty/${f.facultyId}/edit`);
   expect(edit.status).toBe(200);
-  expect(edit.text).toContain('value="Dr. Sana Rahimi"');
+  expect(edit.text).toContain('value="Dr. Mona Saleh"');
 
   const res = await agent.post(`/admin/faculty/${f.facultyId}`)
     .field({
       _csrf: csrf,
-      name: 'Dr. Sana Rahimi',
+      name: 'Dr. Mona Saleh',
       designation: 'Senior Lecturer',
       email: f.email,
       phoneNumber: '',
@@ -114,7 +114,7 @@ test('US-6: update details and links', async () => {
 });
 
 test('US-7: delete asks for confirmation first', async () => {
-  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Ines Moreau');
+  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Nadia Fawzy');
   const page = await agent.get(`/admin/faculty/${f.facultyId}/delete`);
   expect(page.status).toBe(200);
   expect(page.text).toContain('Yes, delete this faculty member');
@@ -125,7 +125,7 @@ test('US-7: delete asks for confirmation first', async () => {
 });
 
 test('US-7: confirmed delete removes the record and its links', async () => {
-  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Ines Moreau');
+  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Nadia Fawzy');
   const res = await agent.post(`/admin/faculty/${f.facultyId}/delete`).type('form').send({ _csrf: csrf, confirm: 'yes' });
   expect(res.status).toBe(302);
   expect(res.headers.location).toBe('/admin/faculty');

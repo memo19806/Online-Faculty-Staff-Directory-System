@@ -34,14 +34,14 @@ test('add a course, then refuse a duplicate', async () => {
 
 test('add a department to a university', async () => {
   const res = await agent.post('/admin/reference/departments').type('form')
-    .send({ _csrf: csrf, universityId: String(ids.uni['Eastfield College']), name: 'Sociology' });
+    .send({ _csrf: csrf, universityId: String(ids.uni.ECU), name: 'Artificial Intelligence' });
   expect(res.status).toBe(302);
-  expect(Department.findAll().some((d) => d.name === 'Sociology' && d.universityName === 'Eastfield College')).toBe(true);
+  expect(Department.findAll().some((d) => d.name === 'Artificial Intelligence' && d.universityName === 'Egyptian Chinese University (ECU)')).toBe(true);
 });
 
 test('a department or university that still has faculty cannot be deleted', () => {
-  expect(() => Department.delete(ids.dept['Northgate University|Computer Science'])).toThrow(/still has faculty/);
-  expect(() => University.delete(ids.uni['Northgate University'])).toThrow(/still has faculty/);
+  expect(() => Department.delete(ids.dept['ECU|Software Engineering'])).toThrow(/still has faculty/);
+  expect(() => University.delete(ids.uni.ECU)).toThrow(/still has faculty/);
 });
 
 test('deleting a course unlinks it from faculty', async () => {

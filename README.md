@@ -6,7 +6,9 @@ It is built with the **MVC pattern** (Node.js + Express controllers, EJS + **Boo
 Planning documents are in the repository root: ERD, class diagram, activity diagrams, and user stories.
 The class diagram as implemented is in **[docs/class-diagram.md](docs/class-diagram.md)**.
 
-> All universities, departments and people in the sample data are fictional.
+> **Demo data:** the six universities are real Egyptian universities: ECU, AUC, Badr University in Cairo, Cairo University, Ain Shams University and AAST.
+> Dr. Reem Aliraqi (Teaching Assistant, Software Engineering, ECU) is listed by the project team. Every other faculty member is a sample entry, and all emails use `example.edu` addresses.
+> Search for **Reem Aliraqi** to try it.
 
 ## Run it
 
@@ -70,7 +72,7 @@ src/
   views/                      VIEW: EJS + Bootstrap (directory/, admin/, partials/, errors/)
   routes/index.js             URL → controller action
   middleware/                 auth guard, CSRF, photo upload
-  seed/seed.js                fictional sample data
+  seed/seed.js                demo data (Egyptian universities)
 public/                       CSS, JS (progressive enhancement), uploads
 tests/                        Jest + Supertest, one suite per module
 docs/class-diagram.md         implementation class diagram (Mermaid)

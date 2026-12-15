@@ -5,7 +5,7 @@ const Faculty = require('./Faculty');
 const SearchDetails = require('./SearchDetails');
 
 // Sort by name, ignoring academic titles.
-const NAME_ORDER = "REPLACE(REPLACE(REPLACE(f.full_name, 'Dr. ', ''), 'Prof. ', ''), 'Professor ', '') COLLATE NOCASE";
+const NAME_ORDER = "REPLACE(REPLACE(REPLACE(REPLACE(f.full_name, 'Dr. ', ''), 'Prof. ', ''), 'Professor ', ''), 'Eng. ', '') COLLATE NOCASE";
 
 const BASE_SELECT = `
   SELECT f.*, d.name AS department_name, u.university_id, u.name AS university_name

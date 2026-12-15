@@ -44,6 +44,15 @@
     });
   });
 
+  // ── Shorter search placeholder on phones, so the example name is not cut off ──
+  document.querySelectorAll('[data-placeholder-short]').forEach(function (input) {
+    var full = input.placeholder;
+    var mq = window.matchMedia('(max-width: 575.98px)');
+    function sync() { input.placeholder = mq.matches ? input.dataset.placeholderShort : full; }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+  });
+
   // ── Delete confirmation modal (falls back to the confirmation page) ──
   var modalEl = document.getElementById('deleteModal');
   if (modalEl && window.bootstrap) {

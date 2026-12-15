@@ -30,11 +30,11 @@ test('US-9: results are paged, 12 per page', async () => {
 });
 
 test('US-10: public profile shows contact, courses, expertise and interests', async () => {
-  const f = FacultyManager.search().results.find((x) => x.name === 'Prof. Rajesh Iyer');
+  const f = FacultyManager.search().results.find((x) => x.name === 'Prof. Mahmoud Ezzat');
   const res = await request(app).get(`/directory/${f.facultyId}`);
   expect(res.status).toBe(200);
-  for (const text of ['Prof. Rajesh Iyer', 'Professor', 'Electrical Engineering', 'Riverside Institute of Technology',
-    'rajesh.iyer@riverside-tech.example.edu', 'Circuit Analysis', 'Power Systems', 'Sustainability']) {
+  for (const text of ['Prof. Mahmoud Ezzat', 'Professor', 'Electrical Engineering', 'Cairo University (CU)',
+    'mahmoud.ezzat@cu.example.edu', 'Circuit Analysis', 'Power Systems', 'Sustainability']) {
     expect(res.text).toContain(text);
   }
 });
@@ -49,6 +49,15 @@ test('User model implements the class diagram operations', () => {
   expect(user.viewDirectory().total).toBe(FacultyManager.count());
   const first = user.viewDirectory({ limit: 1, offset: 0 }).results[0];
   expect(user.viewFacultyProfile(first.facultyId).name).toBe(first.name);
+});
+
+test('Dr. Reem Aliraqi is listed at ECU, Software Engineering, and suggested in the search box', async () => {
+  const f = FacultyManager.search().results.find((x) => x.name === 'Dr. Reem Aliraqi');
+  expect(f.designation).toBe('Teaching Assistant');
+  expect(f.departmentName).toBe('Software Engineering');
+  expect(f.universityName).toBe('Egyptian Chinese University (ECU)');
+  const res = await request(app).get('/directory');
+  expect(res.text).toContain('placeholder="Search by name, e.g. Reem Aliraqi"');
 });
 
 test('user-provided text is HTML-escaped', async () => {
