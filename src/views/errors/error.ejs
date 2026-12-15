@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main" class="flex-grow-1">
+  <div class="container-xl py-5">
+    <div class="empty-state text-center">
+      <p class="error-code tnum"><%= status %></p>
+      <h1 class="h3"><%= title %></h1>
+      <p class="text-body-secondary mx-auto"><%= message %></p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a class="btn btn-primary" href="/directory">Go to the directory</a>
+        <% if (admin) { %><a class="btn btn-outline-primary" href="/admin/faculty">Faculty records</a><% } %>
+      </div>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

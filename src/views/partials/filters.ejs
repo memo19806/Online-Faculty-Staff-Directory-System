@@ -1,0 +1,46 @@
+<%# Filter selects shared by the public directory and the admin list. `base` is the form action. %>
+<% const sel = (cur, id) => (cur === id ? 'selected' : ''); %>
+<div class="row g-3">
+  <div class="col-12 col-sm-6 col-lg">
+    <label class="form-label" for="f-university">University</label>
+    <select class="form-select" id="f-university" name="university" data-filter>
+      <option value="">All universities</option>
+      <% universities.forEach(u => { %><option value="<%= u.universityId %>" <%= sel(details.university, u.universityId) %>><%= u.name %></option><% }) %>
+    </select>
+  </div>
+  <div class="col-12 col-sm-6 col-lg">
+    <label class="form-label" for="f-department">Department</label>
+    <select class="form-select" id="f-department" name="department" data-filter data-depends-on="f-university">
+      <option value="">All departments</option>
+      <% departmentGroups.forEach(g => { %>
+        <optgroup label="<%= g.universityName %>" data-university="<%= g.universityId %>">
+          <% g.departments.forEach(d => { %><option value="<%= d.departmentId %>" data-university="<%= g.universityId %>" <%= sel(details.department, d.departmentId) %>><%= d.name %></option><% }) %>
+        </optgroup>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-12 col-sm-6 col-lg">
+    <label class="form-label" for="f-course">Course taught</label>
+    <select class="form-select" id="f-course" name="course" data-filter>
+      <option value="">All courses</option>
+      <% courses.forEach(c => { %><option value="<%= c.id %>" <%= sel(details.course, c.id) %>><%= c.name %></option><% }) %>
+    </select>
+  </div>
+  <div class="col-12 col-sm-6 col-lg">
+    <label class="form-label" for="f-expertise">Expertise</label>
+    <select class="form-select" id="f-expertise" name="expertise" data-filter>
+      <option value="">All areas</option>
+      <% expertiseAreas.forEach(e => { %><option value="<%= e.id %>" <%= sel(details.expertise, e.id) %>><%= e.name %></option><% }) %>
+    </select>
+  </div>
+  <div class="col-12 col-sm-6 col-lg">
+    <label class="form-label" for="f-interest">Professional interest</label>
+    <select class="form-select" id="f-interest" name="interest" data-filter>
+      <option value="">All interests</option>
+      <% interests.forEach(i => { %><option value="<%= i.id %>" <%= sel(details.interest, i.id) %>><%= i.name %></option><% }) %>
+    </select>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-auto d-flex align-items-end gap-2 filter-actions">
+    <button class="btn btn-primary flex-grow-1" type="submit" data-apply>Apply filters</button>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<main id="main" class="flex-grow-1 auth-page">
+  <div class="container-xl py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+        <div class="card auth-card">
+          <div class="card-body p-4 p-md-5">
+            <h1 class="h3 mb-1">Admin sign in</h1>
+            <p class="text-body-secondary mb-4">Manage faculty records for the directory.</p>
+            <%- include('../partials/flash') %>
+            <% if (locals.signedOut) { %>
+              <div class="alert alert-success d-flex gap-2" role="status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div>You have signed out.</div></div>
+            <% } %>
+            <% if (error) { %>
+              <div class="alert alert-danger d-flex gap-2" role="alert"><i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i><div><%= error %></div></div>
+            <% } %>
+            <form method="post" action="/admin/login" novalidate>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="next" value="<%= next %>">
+              <div class="mb-3">
+                <label class="form-label" for="username">Username</label>
+                <input class="form-control form-control-lg" id="username" name="username" value="<%= username %>" autocomplete="username" required autofocus>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="password">Password</label>
+                <div class="input-group input-group-lg">
+                  <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+                  <button class="btn btn-outline-secondary" type="button" data-toggle-password="password" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-lg w-100" type="submit">Sign in</button>
+            </form>
+          </div>
+        </div>
+        <p class="text-center small text-body-secondary mt-3">Looking for someone? <a href="/directory">Browse the directory</a>. No account needed.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

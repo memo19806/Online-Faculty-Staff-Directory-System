@@ -1,0 +1,93 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<%- include('_header', { heading: 'Faculty records', actions: '<a class="btn btn-light" href="/admin/faculty/new"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>Add faculty member</a>' }) %>
+
+<main id="main" class="flex-grow-1">
+  <div class="container-xl py-4">
+    <%- include('../partials/flash') %>
+
+    <form method="get" action="/admin/faculty" class="filter-panel mb-4" id="filter-form" role="search">
+      <div class="row g-3 align-items-end mb-3">
+        <div class="col-12 col-md-6 col-lg-5">
+          <label class="form-label" for="q">Name</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+            <input class="form-control" type="search" id="q" name="q" value="<%= details.name %>" placeholder="Search by name" maxlength="100">
+          </div>
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#adminFilters" aria-expanded="<%= details.activeCount - (details.name ? 1 : 0) > 0 ? 'true' : 'false' %>" aria-controls="adminFilters">
+            <i class="bi bi-sliders me-1" aria-hidden="true"></i>More filters
+          </button>
+        </div>
+      </div>
+      <div class="collapse <%= details.activeCount - (details.name ? 1 : 0) > 0 ? 'show' : '' %>" id="adminFilters">
+        <%- include('../partials/filters') %>
+      </div>
+    </form>
+
+    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+      <p class="mb-0" aria-live="polite">
+        <% if (details.isEmpty()) { %><strong class="tnum"><%= total %></strong> faculty members
+        <% } else { %><strong class="tnum"><%= total %></strong> of <span class="tnum"><%= allCount %></span> match <a class="ms-2" href="/admin/faculty">Clear search</a><% } %>
+      </p>
+    </div>
+
+    <% if (results.length === 0) { %>
+      <div class="empty-state text-center" role="status">
+        <i class="bi bi-person-x empty-icon" aria-hidden="true"></i>
+        <h2 class="h4 mt-3">No results found</h2>
+        <% if (allCount === 0) { %>
+          <p class="text-body-secondary">The directory is empty. Add the first faculty member to publish it.</p>
+          <a class="btn btn-primary" href="/admin/faculty/new">Add faculty member</a>
+        <% } else { %>
+          <p class="text-body-secondary">No record matches this search.</p>
+          <a class="btn btn-primary" href="/admin/faculty">Show all records</a>
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="card table-card">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 records-table">
+            <caption class="visually-hidden">Faculty records</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col" class="d-none d-md-table-cell">Department</th>
+                <th scope="col" class="d-none d-lg-table-cell">Email</th>
+                <th scope="col" class="d-none d-xl-table-cell">Phone</th>
+                <th scope="col" class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% results.forEach(f => { %>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-3">
+                      <%- include('../partials/avatar', { faculty: f, size: 'sm' }) %>
+                      <div class="min-w-0">
+                        <a class="fw-semibold" href="/admin/faculty/<%= f.facultyId %>"><%= f.name %></a>
+                        <div class="small text-body-secondary"><%= f.designation %><span class="d-md-none"> · <%= f.departmentName %></span></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="d-none d-md-table-cell"><%= f.departmentName %><div class="small text-body-secondary"><%= f.universityName %></div></td>
+                  <td class="d-none d-lg-table-cell text-break"><%= f.email %></td>
+                  <td class="d-none d-xl-table-cell tnum text-nowrap"><%= f.phoneNumber || '—' %></td>
+                  <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" href="/admin/faculty/<%= f.facultyId %>/edit" aria-label="Edit <%= f.name %>"><i class="bi bi-pencil" aria-hidden="true"></i><span class="d-none d-sm-inline ms-1">Edit</span></a>
+                    <a class="btn btn-sm btn-outline-danger ms-2" href="/admin/faculty/<%= f.facultyId %>/delete" data-confirm-delete data-name="<%= f.name %>" data-action="/admin/faculty/<%= f.facultyId %>/delete" aria-label="Delete <%= f.name %>"><i class="bi bi-trash3" aria-hidden="true"></i></a>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <%- include('../partials/pagination') %>
+    <% } %>
+  </div>
+</main>
+
+<%- include('_delete_modal') %>
+<%- include('../partials/footer') %>

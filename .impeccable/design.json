@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T22:18:51+00:00",
+  "title": "Design System: Faculty Directory",
+  "extensions": {
+    "colorMeta": {
+      "navy-900": {
+        "role": "primary",
+        "displayName": "Institutional Navy",
+        "canonical": "oklch(26.4% 0.068 255.3)",
+        "tonalRamp": [
+          "#030b19",
+          "#152538",
+          "#2d415b",
+          "#465f80",
+          "#647fa3",
+          "#88a1c1",
+          "#b1c6e1",
+          "#e0f0ff"
+        ]
+      },
+      "navy-800": {
+        "role": "primary",
+        "displayName": "Search-Band Navy",
+        "canonical": "oklch(31.6% 0.085 257.8)",
+        "tonalRamp": [
+          "#020b1c",
+          "#13243e",
+          "#294062",
+          "#415e89",
+          "#5f7fad",
+          "#84a0c9",
+          "#aec6e9",
+          "#def0ff"
+        ]
+      },
+      "navy-700": {
+        "role": "primary",
+        "displayName": "Link Navy",
+        "canonical": "oklch(42.3% 0.111 255.1)",
+        "tonalRamp": [
+          "#000a21",
+          "#082445",
+          "#1d406c",
+          "#335f95",
+          "#507fbb",
+          "#78a1d6",
+          "#a5c7f3",
+          "#d7f1ff"
+        ]
+      },
+      "navy-600": {
+        "role": "primary",
+        "displayName": "Focus Blue",
+        "canonical": "oklch(50.0% 0.124 254.4)",
+        "tonalRamp": [
+          "#000a24",
+          "#032449",
+          "#164071",
+          "#2b5f9c",
+          "#497fc2",
+          "#72a1dc",
+          "#a0c7f9",
+          "#d3f1ff"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Commencement Gold",
+        "canonical": "oklch(81.1% 0.153 82.1)",
+        "tonalRamp": [
+          "#1a0500",
+          "#3a1c00",
+          "#5e3600",
+          "#845200",
+          "#a77200",
+          "#c59635",
+          "#e5be76",
+          "#ffeab5"
+        ]
+      },
+      "gold-hover": {
+        "role": "secondary",
+        "displayName": "Pressed Gold",
+        "canonical": "oklch(75.8% 0.152 80.4)",
+        "tonalRamp": [
+          "#1a0500",
+          "#3b1b00",
+          "#5f3500",
+          "#855100",
+          "#a97100",
+          "#c69537",
+          "#e6bd77",
+          "#ffeab6"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Blue-Grey Ground",
+        "canonical": "oklch(94.7% 0.011 252.1)",
+        "tonalRamp": [
+          "#090b0d",
+          "#222427",
+          "#3c4044",
+          "#595e63",
+          "#797e84",
+          "#9a9fa4",
+          "#c1c4c9",
+          "#eceff2"
+        ]
+      },
+      "ground-2": {
+        "role": "neutral",
+        "displayName": "Deeper Ground",
+        "canonical": "oklch(91.8% 0.020 252.9)",
+        "tonalRamp": [
+          "#080b0f",
+          "#20242a",
+          "#3a4048",
+          "#575e68",
+          "#767e88",
+          "#989fa8",
+          "#bec5cc",
+          "#eaeff5"
+        ]
+      },
+      "tag-wash": {
+        "role": "neutral",
+        "displayName": "Tag Wash",
+        "canonical": "oklch(94.6% 0.016 253.9)",
+        "tonalRamp": [
+          "#090b0e",
+          "#212429",
+          "#3b4046",
+          "#585e66",
+          "#777e86",
+          "#999fa7",
+          "#bfc5cb",
+          "#ebeff4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(87.1% 0.026 253.6)",
+        "tonalRamp": [
+          "#080b11",
+          "#1e252c",
+          "#38414a",
+          "#545f6b",
+          "#737e8c",
+          "#969fac",
+          "#bdc5cf",
+          "#e9eff7"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "oklch(76.0% 0.042 254.1)",
+        "tonalRamp": [
+          "#060c14",
+          "#1b2531",
+          "#344151",
+          "#4f5f73",
+          "#6d7f95",
+          "#90a0b4",
+          "#b8c6d6",
+          "#e5f0fd"
+        ]
+      },
+      "band-text": {
+        "role": "neutral",
+        "displayName": "Band Text",
+        "canonical": "oklch(87.7% 0.032 255.6)",
+        "tonalRamp": [
+          "#070b12",
+          "#1e252e",
+          "#37414d",
+          "#535f6e",
+          "#727e90",
+          "#94a0af",
+          "#bbc5d2",
+          "#e8eff9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(25.8% 0.047 256.6)",
+        "tonalRamp": [
+          "#050b15",
+          "#1b2532",
+          "#334153",
+          "#4e5f76",
+          "#6c7f98",
+          "#90a0b6",
+          "#b8c5d8",
+          "#e5effe"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(47.2% 0.046 254.5)",
+        "tonalRamp": [
+          "#050c14",
+          "#1a2532",
+          "#334152",
+          "#4e5f75",
+          "#6c7f97",
+          "#8fa0b6",
+          "#b7c6d8",
+          "#e5f0fe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Search band title, one per directory page, white on navy."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Faculty name in the profile band."
+      },
+      "headline-admin": {
+        "displayName": "Admin Headline",
+        "purpose": "Admin page titles in the white header band; 1.5rem under 576px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings inside cards and the result-count line."
+      },
+      "title-card": {
+        "displayName": "Card Title",
+        "purpose": "Faculty name on a directory card."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text; lede capped at 60ch, empty-state copy at 46ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Organization lines, chips, breadcrumbs, footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Visible labels above every filter and form control."
+      },
+      "label-tag": {
+        "displayName": "Tag",
+        "purpose": "Tag pills (0.9375rem on profile pages)."
+      },
+      "label-column": {
+        "displayName": "Column Label",
+        "purpose": "Uppercase admin table column headers only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "search-float",
+        "value": "0 6px 20px rgba(4, 16, 33, .25)",
+        "purpose": "Search field floating on the navy band."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 10px 24px -8px rgba(11, 37, 69, .22)",
+        "purpose": "Faculty card on hover or focus-within, with a 2px rise."
+      },
+      {
+        "name": "menu",
+        "value": "0 8px 24px rgba(11, 37, 69, .14)",
+        "purpose": "Dropdown menus."
+      },
+      {
+        "name": "auth-card",
+        "value": "0 16px 40px -16px rgba(11, 37, 69, .25)",
+        "purpose": "Admin sign-in card, the one card lifted at rest."
+      },
+      {
+        "name": "avatar-ring",
+        "value": "0 0 0 1px #c9d6e6",
+        "purpose": "Hairline outside the white avatar border."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 .25rem rgba(42, 100, 168, .35)",
+        "purpose": "Fields and buttons on focus, with a Focus Blue border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Card lift and shadow, 0.2s."
+      },
+      {
+        "name": "duration-card",
+        "value": "200ms",
+        "purpose": "Faculty card hover/focus transition."
+      },
+      {
+        "name": "duration-quick",
+        "value": "150ms ease",
+        "purpose": "Chip and tag border/background changes."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: .01ms; no card transform",
+        "purpose": "Applied under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "576px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      },
+      {
+        "name": "xl",
+        "value": "1200px"
+      },
+      {
+        "name": "container-xl",
+        "value": "1320px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default action: Apply filters, Show all faculty, Sign in, Save.",
+      "html": "<button class=\"ds-btn-primary\">Show all faculty</button>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-btn-primary { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; background: var(--fd-navy-800); color: #fff; border: 1px solid var(--fd-navy-800); border-radius: .5rem; padding: .375rem .75rem; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; } .ds-btn-primary:hover, .ds-btn-primary:active { background: var(--fd-navy-900); border-color: var(--fd-navy-900); } .ds-btn-primary:focus-visible { border-color: var(--fd-navy-600); box-shadow: 0 0 0 .25rem rgba(42,100,168,.35); outline: 0; }"
+    },
+    {
+      "name": "Search Button",
+      "kind": "button",
+      "refersTo": "button-search",
+      "description": "The single gold action: submits the name search on the navy band.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-btn-search\">Search</button></div>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-band { background: var(--fd-navy-800); padding: 1.5rem; } .ds-btn-search { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.5; background: var(--fd-gold); color: var(--fd-navy-900); border: 1px solid var(--fd-gold); border-radius: .625rem; padding: .5rem 1.5rem; cursor: pointer; transition: background-color .15s ease; } .ds-btn-search:hover, .ds-btn-search:active { background: var(--fd-gold-hover); border-color: var(--fd-gold-hover); } .ds-btn-search:focus-visible { outline: 3px solid var(--fd-gold); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline-secondary",
+      "description": "Secondary actions: Filters toggle, More filters, password reveal.",
+      "html": "<button class=\"ds-btn-outline\">Filters</button> <button class=\"ds-btn-outline-primary\">Remove filter</button>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-btn-outline, .ds-btn-outline-primary { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; background: transparent; border-radius: .5rem; padding: .375rem .75rem; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; } .ds-btn-outline { color: var(--fd-ink-2); border: 1px solid var(--fd-line); } .ds-btn-outline:hover { background: var(--fd-ground-2); border-color: #9fb3cc; color: var(--fd-navy-900); } .ds-btn-outline-primary { color: var(--fd-navy-700); border: 1px solid #9fb3cc; } .ds-btn-outline-primary:hover { background: var(--fd-navy-800); border-color: var(--fd-navy-800); color: #fff; } .ds-btn-outline:focus-visible, .ds-btn-outline-primary:focus-visible { border-color: var(--fd-navy-600); box-shadow: 0 0 0 .25rem rgba(42,100,168,.35); outline: 0; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Large name search on the navy band: icon, input and gold button as one floating group.",
+      "html": "<div class=\"ds-band\"><form class=\"ds-search\" role=\"search\"><span class=\"ds-search-icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0\"/></svg></span><label class=\"ds-vh\" for=\"ds-q\">Search by name</label><input id=\"ds-q\" class=\"ds-search-field\" type=\"search\" placeholder=\"Search by name, e.g. Haddad\"><button class=\"ds-search-btn\" type=\"submit\">Search</button></form></div>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-band { background: var(--fd-navy-800); padding: 1.5rem; } .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .ds-search { display: flex; max-width: 46rem; background: #fff; border-radius: .625rem; box-shadow: 0 6px 20px rgba(4,16,33,.25); font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-search:focus-within { outline: 3px solid var(--fd-gold); outline-offset: 2px; } .ds-search-icon { display: flex; align-items: center; padding: 0 .75rem 0 1rem; color: var(--fd-ink-2); } .ds-search-field { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 1.25rem; color: var(--fd-ink); padding: .5rem 0; background: transparent; } .ds-search-btn { font: inherit; font-size: 1.25rem; font-weight: 700; background: var(--fd-gold); color: var(--fd-navy-900); border: 0; border-radius: 0 .625rem .625rem 0; padding: .5rem 1.5rem; cursor: pointer; } .ds-search-btn:hover { background: var(--fd-gold-hover); }"
+    },
+    {
+      "name": "Labeled Select",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Filter control: visible label above a white select.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-u\">University</label><select id=\"ds-u\" class=\"ds-select\"><option>All universities</option></select></div>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-field { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; max-width: 16rem; } .ds-label { display: block; font-size: .875rem; font-weight: 600; color: var(--fd-ink-2); margin-bottom: .3rem; } .ds-select { width: 100%; font: inherit; font-size: 1.0625rem; color: var(--fd-ink); background: #fff; border: 1px solid var(--fd-line); border-radius: .5rem; padding: .375rem .75rem; transition: border-color .15s ease, box-shadow .15s ease; } .ds-select:hover { border-color: #9fb3cc; } .ds-select:focus { border-color: var(--fd-navy-600); box-shadow: 0 0 0 .25rem rgba(42,100,168,.35); outline: 0; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Institutional navy bar: brand left, Directory and Admin right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#fff\"/><path d=\"M6 12 16 7l10 5-10 5-10-5Z\" fill=\"#0b2545\"/><path d=\"M10 15v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3-6-3Z\" fill=\"#0b2545\"/></svg>Faculty Directory</a><div class=\"ds-links\"><a class=\"ds-link is-active\" aria-current=\"page\" href=\"#\">Directory</a><a class=\"ds-link\" href=\"#\">Admin sign in</a></div></nav>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-nav { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: space-between; background: var(--fd-navy-900); padding: .75rem 1.5rem; } .ds-brand { display: flex; align-items: center; gap: .5rem; color: #fff; font-weight: 700; font-size: 1.2rem; letter-spacing: -.005em; text-decoration: none; } .ds-links { display: flex; gap: .25rem; } .ds-link { color: rgba(255,255,255,.82); font-weight: 600; text-decoration: none; border-radius: .375rem; padding: .5rem .75rem; transition: background-color .15s ease, color .15s ease; } .ds-link:hover { color: #fff; background: rgba(255,255,255,.08); } .ds-link.is-active { color: #fff; background: rgba(255,255,255,.14); } .ds-link:focus-visible, .ds-brand:focus-visible { outline: 3px solid var(--fd-navy-600); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Removable active filter beside the result count; the whole chip removes it.",
+      "html": "<div class=\"ds-results\"><h2 class=\"ds-count-line\"><span class=\"ds-count\">4</span> results</h2><a class=\"ds-chip\" href=\"#\" aria-label=\"Remove filter Department: Mathematics\"><span class=\"ds-chip-label\">Department</span> Mathematics <svg width=\"10\" height=\"10\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z\"/></svg></a></div>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-results { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; background: var(--fd-ground); padding: 1rem; } .ds-count-line { font-size: 1.25rem; font-weight: 650; color: var(--fd-navy-900); margin: 0 .5rem 0 0; } .ds-count { color: var(--fd-navy-700); font-variant-numeric: tabular-nums; } .ds-chip { display: inline-flex; align-items: center; gap: .35rem; background: #fff; border: 1px solid var(--fd-line); border-radius: 999px; padding: .3rem .75rem; font-size: .9375rem; color: var(--fd-ink); text-decoration: none; transition: border-color .15s ease, background-color .15s ease; } .ds-chip svg { color: var(--fd-ink-2); } .ds-chip-label { color: var(--fd-ink-2); font-weight: 600; } .ds-chip:hover { border-color: #9fb3cc; background: var(--fd-ground-2); color: var(--fd-navy-900); } .ds-chip:focus-visible { outline: 3px solid var(--fd-navy-600); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Expertise, course and interest pills; on profiles they link to others sharing the tag.",
+      "html": "<ul class=\"ds-tags\"><li class=\"ds-tag\">Data Science</li><li><a class=\"ds-tag ds-tag-link\" href=\"#\">Applied Statistics</a></li></ul>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-tags { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; } .ds-tag { display: inline-block; background: #e6eef8; color: var(--fd-navy-800); border-radius: 999px; padding: .2rem .7rem; font-size: .8125rem; font-weight: 600; } .ds-tag-link { text-decoration: none; border: 1px solid transparent; transition: background-color .15s ease, border-color .15s ease; } .ds-tag-link:hover { background: #fff; border-color: #9fb3cc; color: var(--fd-navy-900); } .ds-tag-link:focus-visible { outline: 3px solid var(--fd-navy-600); outline-offset: 2px; }"
+    },
+    {
+      "name": "Faculty Card",
+      "kind": "card",
+      "refersTo": "faculty-card",
+      "description": "Signature directory result: initials disc, name, designation, department and university, two expertise tags.",
+      "html": "<div class=\"ds-ground\"><article class=\"ds-card\"><span class=\"ds-avatar\" aria-hidden=\"true\">AH</span><h3 class=\"ds-name\"><a href=\"#\">Dr. Amira Haddad</a></h3><p class=\"ds-title\">Associate Professor</p><p class=\"ds-org\">Computer Science<br>Northgate University</p><ul class=\"ds-tags\"><li class=\"ds-tag\">Artificial Intelligence</li><li class=\"ds-tag\">Data Science</li></ul></article></div>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-ground { background: var(--fd-ground); padding: 1.5rem; } .ds-card { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; position: relative; max-width: 18rem; background: #fff; border: 1px solid var(--fd-line); border-radius: .75rem; padding: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--fd-ink); transition: box-shadow .2s cubic-bezier(.16,1,.3,1), border-color .2s ease, transform .2s cubic-bezier(.16,1,.3,1); } .ds-card:hover, .ds-card:focus-within { border-color: #9fb3cc; box-shadow: 0 10px 24px -8px rgba(11,37,69,.22); transform: translateY(-2px); } .ds-avatar { width: 4.75rem; height: 4.75rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--fd-ground-2); color: var(--fd-navy-800); font-weight: 700; font-size: 1.5rem; letter-spacing: .02em; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--fd-line); } .ds-name { font-size: 1.1875rem; font-weight: 650; letter-spacing: -.01em; margin: 1rem 0 .15rem; } .ds-name a { color: var(--fd-navy-900); text-decoration: none; } .ds-name a::after { content: ''; position: absolute; inset: 0; } .ds-card:hover .ds-name a { text-decoration: underline; text-underline-offset: .18em; } .ds-name a:focus-visible { outline: 0; } .ds-card:has(a:focus-visible) { outline: 3px solid var(--fd-navy-600); outline-offset: 2px; } .ds-title { color: var(--fd-navy-700); font-weight: 600; margin: 0 0 .5rem; } .ds-org { color: var(--fd-ink-2); font-size: .9375rem; line-height: 1.4; margin: 0 0 1rem; } .ds-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; list-style: none; padding: 0; margin: 0; } .ds-tag { background: #e6eef8; color: var(--fd-navy-800); border-radius: 999px; padding: .2rem .7rem; font-size: .8125rem; font-weight: 600; } @media (prefers-reduced-motion: reduce) { .ds-card { transition: none; } .ds-card:hover { transform: none; } }"
+    },
+    {
+      "name": "Profile Header",
+      "kind": "custom",
+      "refersTo": "profile-band",
+      "description": "Navy band on a profile: back link, large initials disc, name, gold designation, organization line.",
+      "html": "<header class=\"ds-pband\"><a class=\"ds-back\" href=\"#\">&larr; Back to results</a><div class=\"ds-phead\"><span class=\"ds-pavatar\" aria-hidden=\"true\">FB</span><div><h1 class=\"ds-pname\">Dr. Fatima Zahra Benali</h1><p class=\"ds-ptitle\">Associate Professor</p><p class=\"ds-porg\">Electrical Engineering &middot; Riverside Institute of Technology</p></div></div></header>",
+      "css": ":host, :root { --fd-navy-900:#0b2545; --fd-navy-800:#13315c; --fd-navy-700:#1d4e89; --fd-navy-600:#2a64a8; --fd-ground:#e8eef5; --fd-ground-2:#dbe5f1; --fd-line:#c9d6e6; --fd-ink:#14243a; --fd-ink-2:#4a5d75; --fd-gold:#f2b632; --fd-gold-hover:#e2a417; } .ds-pband { font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--fd-navy-800); color: #fff; padding: 1.5rem 1.5rem 2.5rem; } .ds-back { color: #c9d8ec; text-decoration: none; font-weight: 600; } .ds-back:hover { color: #fff; text-decoration: underline; } .ds-back:focus-visible { outline: 3px solid var(--fd-navy-600); outline-offset: 2px; } .ds-phead { display: flex; align-items: center; gap: 1.75rem; margin-top: 1.5rem; } .ds-pavatar { flex-shrink: 0; width: 8rem; height: 8rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #fff; color: var(--fd-navy-800); font-weight: 700; font-size: 2.5rem; letter-spacing: .02em; } .ds-pname { color: #fff; font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; margin: 0 0 .25rem; } .ds-ptitle { color: var(--fd-gold); font-weight: 700; font-size: 1.1875rem; margin: 0 0 .15rem; } .ds-porg { color: #c9d8ec; margin: 0; } @media (max-width: 575.98px) { .ds-phead { flex-direction: column; align-items: flex-start; gap: 1rem; } .ds-pavatar { width: 6rem; height: 6rem; font-size: 1.875rem; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Registrar's Front Desk",
+    "overview": "This is the people directory a well-run university ships: a navy institutional shell, a white search-and-results workspace on a cool blue-grey ground, and nothing that competes with the job of finding a person. It works in the category's own vocabulary on purpose (top bar, search band, filter panel, card grid, profile with a contact sidebar) and earns its quality through precision rather than novelty: every filter labeled, every card aligned to the same internal axis, every count visible, every empty result offering a way out.\n\nDensity is moderate and even. One sans family carries every role; hierarchy comes from weight (400 / 600 / 650 / 700) and size, with navy doing the emphasis work that a second typeface or a bright accent would do elsewhere. A single warm gold is held back for the one action the whole public side exists for (Search) and for the designation line on a profile header. Bootstrap 5 is the component substrate, retuned through its own CSS variables rather than replaced.\n\nPeople are shown as circles: a photo when one exists, a pale navy initials disc when it does not. Tags, chips and choices are pills. Containers are gently rounded white cards with a hairline border that stay flat at rest.",
+    "keyCharacteristics": [
+      "Navy frame (top bar, search/profile bands, footer); white cards on a pale blue-grey ground for content.",
+      "One typeface, Source Sans 3, self-hosted as a variable font.",
+      "Gold reserved for the primary search action and profile designation on navy.",
+      "Flat cards with 1px hairlines; lift and shadow appear only on hover or focus.",
+      "Circles mean people; pills mean taxonomy; 12px-rounded rectangles mean containers.",
+      "Visible 3px navy focus outlines everywhere; tabular numerals for counts, pages and phone numbers."
+    ],
+    "rules": [
+      {
+        "name": "The Navy Shell Rule",
+        "body": "Navy frames the page (bar, band, footer); content never sits directly on navy except the page title block. Content lives on white cards over the blue-grey ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Gold Rule",
+        "body": "Gold appears only on navy: the Search button, the search focus outline, and the profile designation. It is never used for text or borders on white or ground, where it fails contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Source Sans 3 sets everything. Hierarchy is made with weight, size and navy, never with a second face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Result counts, pagination and phone numbers use tabular numerals so figures do not jitter as they change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Content cards are flat with a 1px hairline at rest. Shadow and the 2px lift are a response to hover or focus, never a default.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** frame every page in navy (navy-900 bar and footer, navy-800 title band) and put content on white 0.75rem cards over the ground (#e8eef5).",
+      "**Do** give every filter and form control a visible label at 0.875rem / 600 in muted ink.",
+      "**Do** show the result count in tabular numerals with removable chips for every active filter.",
+      "**Do** use an initials disc (Deeper Ground fill, navy-800 text) whenever a person has no photo.",
+      "**Do** keep the 3px Focus Blue outline (gold on the navy search band) visible on every interactive element.",
+      "**Do** honor reduced motion: transitions collapse and the card lift is removed.",
+      "**Do** keep the footer notice that all universities and people are fictional sample data."
+    ],
+    "donts": [
+      "**Don't** use gold on white or the blue-grey ground, or for anything other than the search action, its focus outline and the profile designation.",
+      "**Don't** add shadows to cards at rest; depth at rest comes from white on ground.",
+      "**Don't** introduce a second typeface; build hierarchy from Source Sans 3 weights and navy.",
+      "**Don't** use circles for anything except people, or pills for anything except tags, chips and choices.",
+      "**Don't** ship an empty result without a way back (remove a filter or show all)."
+    ]
+  }
+}
