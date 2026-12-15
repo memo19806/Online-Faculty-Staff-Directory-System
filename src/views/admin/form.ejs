@@ -1,0 +1,129 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<% const isEdit = mode === 'edit';
+   const action = isEdit ? `/admin/faculty/${faculty.facultyId}` : '/admin/faculty';
+   const err = (k) => errors[k] ? 'is-invalid' : '';
+   const ids = (list) => list.map(x => x.id);
+   const errorCount = Object.keys(errors).length; %>
+<%- include('_header', {
+  heading: isEdit ? 'Edit faculty member' : 'Add faculty member',
+  crumbs: isEdit
+    ? [{ label: 'Faculty records', href: '/admin/faculty' }, { label: faculty.name || 'Record', href: '/admin/faculty/' + faculty.facultyId }, { label: 'Edit' }]
+    : [{ label: 'Faculty records', href: '/admin/faculty' }, { label: 'Add' }]
+}) %>
+
+<main id="main" class="flex-grow-1">
+  <div class="container-xl py-4">
+    <%- include('../partials/flash') %>
+    <% if (errorCount) { %>
+      <div class="alert alert-danger" role="alert" tabindex="-1" id="error-summary">
+        <h2 class="h6 alert-heading mb-2"><i class="bi bi-exclamation-octagon-fill me-1" aria-hidden="true"></i>Nothing was saved. Fix <%= errorCount === 1 ? 'this problem' : `these ${errorCount} problems` %>:</h2>
+        <ul class="mb-0">
+          <% Object.entries(errors).forEach(([k, m]) => { %><li><a class="alert-link" href="#<%= k %>"><%= m %></a></li><% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form method="post" action="<%= action %>" enctype="multipart/form-data" novalidate class="needs-validation" id="faculty-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <section class="card mb-4">
+            <div class="card-body p-4">
+              <h2 class="h5 mb-3">Personal details</h2>
+              <div class="row g-3">
+                <div class="col-12 col-md-7">
+                  <label class="form-label" for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control <%= err('name') %>" id="name" name="name" value="<%= faculty.name %>" maxlength="100" required autocomplete="off" aria-describedby="name-error">
+                  <div class="invalid-feedback" id="name-error"><%= errors.name || 'Enter the faculty member’s full name.' %></div>
+                </div>
+                <div class="col-12 col-md-5">
+                  <label class="form-label" for="designation">Designation <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control <%= err('designation') %>" id="designation" name="designation" value="<%= faculty.designation %>" list="designations" maxlength="50" required aria-describedby="designation-error">
+                  <datalist id="designations"><% designations.forEach(d => { %><option value="<%= d %>"><% }) %></datalist>
+                  <div class="invalid-feedback" id="designation-error"><%= errors.designation || 'Enter a designation, such as Associate Professor.' %></div>
+                </div>
+                <div class="col-12 col-md-7">
+                  <label class="form-label" for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input class="form-control <%= err('email') %>" id="email" name="email" type="email" value="<%= faculty.email %>" maxlength="100" required autocomplete="off" aria-describedby="email-error">
+                  <div class="invalid-feedback" id="email-error"><%= errors.email || 'Enter a valid email address, like name@university.edu.' %></div>
+                </div>
+                <div class="col-12 col-md-5">
+                  <label class="form-label" for="phoneNumber">Phone <span class="text-body-secondary fw-normal">(optional)</span></label>
+                  <input class="form-control tnum <%= err('phoneNumber') %>" id="phoneNumber" name="phoneNumber" type="tel" value="<%= faculty.phoneNumber %>" maxlength="20" inputmode="tel" aria-describedby="phoneNumber-error">
+                  <div class="invalid-feedback" id="phoneNumber-error"><%= errors.phoneNumber || 'Enter a phone number of 7 to 15 digits.' %></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card mb-4">
+            <div class="card-body p-4">
+              <h2 class="h5 mb-3">Academic details</h2>
+              <div class="mb-4">
+                <label class="form-label" for="departmentId">Department <span class="req" aria-hidden="true">*</span></label>
+                <select class="form-select <%= err('departmentId') %>" id="departmentId" name="departmentId" required aria-describedby="departmentId-error">
+                  <option value="">Choose a department</option>
+                  <% departmentGroups.forEach(g => { %>
+                    <optgroup label="<%= g.universityName %>">
+                      <% g.departments.forEach(d => { %><option value="<%= d.departmentId %>" <%= faculty.departmentId === d.departmentId ? 'selected' : '' %>><%= d.name %> (<%= g.universityName %>)</option><% }) %>
+                    </optgroup>
+                  <% }) %>
+                </select>
+                <div class="invalid-feedback" id="departmentId-error"><%= errors.departmentId || 'Choose the department this person belongs to.' %></div>
+              </div>
+              <%- include('_choices', { id: 'courseIds', legend: 'Courses taught', field: 'courseIds', items: courses, selected: ids(faculty.courses), refType: 'courses' }) %>
+            </div>
+          </section>
+
+          <section class="card mb-4">
+            <div class="card-body p-4">
+              <h2 class="h5 mb-3">Professional details</h2>
+              <div class="mb-4">
+                <%- include('_choices', { id: 'expertiseIds', legend: 'Areas of expertise', field: 'expertiseIds', items: expertiseAreas, selected: ids(faculty.expertise), refType: 'expertise' }) %>
+              </div>
+              <%- include('_choices', { id: 'interestIds', legend: 'Professional interests', field: 'interestIds', items: interests, selected: ids(faculty.interests), refType: 'interests' }) %>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="form-aside">
+            <section class="card mb-4">
+              <div class="card-body p-4">
+                <h2 class="h5 mb-3">Photo</h2>
+                <div class="text-center mb-3">
+                  <% if (faculty.photo) { %>
+                    <img class="avatar avatar-xl" id="photo-preview" src="<%= faculty.photo %>" alt="Current photo">
+                  <% } else { %>
+                    <img class="avatar avatar-xl d-none" id="photo-preview" src="" alt="Selected photo preview">
+                    <span class="avatar avatar-xl avatar-initials" id="photo-placeholder" aria-hidden="true"><%= faculty.name ? faculty.initials : '' %><% if (!faculty.name) { %><i class="bi bi-person" aria-hidden="true"></i><% } %></span>
+                  <% } %>
+                </div>
+                <label class="form-label" for="photo">Upload a photo <span class="text-body-secondary fw-normal">(optional)</span></label>
+                <input class="form-control <%= err('photo') %>" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help photo-error">
+                <div class="form-text" id="photo-help">JPEG, PNG or WebP, up to 2 MB. Without a photo, initials are shown.</div>
+                <div class="invalid-feedback" id="photo-error"><%= errors.photo || '' %></div>
+                <% if (isEdit && faculty.photo) { %>
+                  <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="removePhoto" name="removePhoto" value="1">
+                    <label class="form-check-label" for="removePhoto">Remove current photo</label>
+                  </div>
+                <% } %>
+              </div>
+            </section>
+            <div class="card">
+              <div class="card-body p-4 d-grid gap-2">
+                <button class="btn btn-primary btn-lg" type="submit" data-loading-text="Saving…"><i class="bi bi-check2 me-1" aria-hidden="true"></i><%= isEdit ? 'Save changes' : 'Add to directory' %></button>
+                <a class="btn btn-outline-secondary" href="<%= isEdit ? '/admin/faculty/' + faculty.facultyId : '/admin/faculty' %>">Cancel</a>
+                <p class="small text-body-secondary mb-0 mt-1"><span class="req" aria-hidden="true">*</span> Required. Email and name are checked for duplicates when you save.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

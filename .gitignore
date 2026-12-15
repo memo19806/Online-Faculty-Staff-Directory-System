@@ -1,0 +1,8 @@
+node_modules/
+data/
+public/uploads/*
+!public/uploads/.gitkeep
+coverage/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/

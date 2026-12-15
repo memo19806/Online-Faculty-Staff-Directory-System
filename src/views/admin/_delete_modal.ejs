@@ -1,0 +1,19 @@
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" method="post" action="#" id="deleteForm">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="confirm" value="yes">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="deleteModalTitle">Delete this faculty member?</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cancel"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0"><strong data-delete-name>This person</strong> will be removed from the directory, with their courses, expertise and interests. This cannot be undone.</p>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep record</button>
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash3 me-1" aria-hidden="true"></i>Delete permanently</button>
+      </div>
+    </form>
+  </div>
+</div>

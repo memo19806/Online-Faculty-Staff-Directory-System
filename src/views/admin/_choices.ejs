@@ -1,0 +1,18 @@
+<%# Multi-select as toggle chips. Expects: id, legend, field, items, selected (array of ids) %>
+<fieldset class="choice-group" aria-describedby="<%= id %>-hint">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+    <legend class="form-label mb-0 fs-6"><%= legend %> <span class="text-body-secondary fw-normal" data-count-for="<%= id %>"></span></legend>
+    <% if (items.length > 8) { %>
+      <input class="form-control form-control-sm choice-filter" type="search" placeholder="Filter <%= legend.toLowerCase() %>" aria-label="Filter <%= legend.toLowerCase() %>" data-choice-filter="<%= id %>">
+    <% } %>
+  </div>
+  <p class="form-text mt-0 mb-2" id="<%= id %>-hint">Select all that apply. Manage this list under <a href="/admin/reference/<%= locals.refType %>">Reference data</a>.</p>
+  <div class="choice-box" id="<%= id %>">
+    <% if (items.length === 0) { %><p class="small text-body-secondary mb-0">Nothing to choose yet.</p><% } %>
+    <% items.forEach(item => { const on = selected.includes(item.id); %>
+      <input type="checkbox" class="btn-check" id="<%= id %>-<%= item.id %>" name="<%= field %>" value="<%= item.id %>" <%= on ? 'checked' : '' %> autocomplete="off">
+      <label class="btn btn-choice" for="<%= id %>-<%= item.id %>" data-choice-label><%= item.name %></label>
+    <% }) %>
+  </div>
+  <p class="choice-more" data-more-for="<%= id %>" hidden></p>
+</fieldset>

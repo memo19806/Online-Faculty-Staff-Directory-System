@@ -1,0 +1,91 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<header class="search-band">
+  <div class="container-xl">
+    <h1 class="search-title">Find a faculty member</h1>
+    <p class="search-lede">Search <%= universities.length %> universities by name, or narrow by department, course, expertise and interest.</p>
+    <form class="search-form" method="get" action="/directory" role="search" id="directory-search">
+      <div class="input-group input-group-lg search-input">
+        <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+        <label class="visually-hidden" for="q">Search by name</label>
+        <input class="form-control" type="search" id="q" name="q" value="<%= details.name %>" placeholder="Search by name, e.g. Reem Aliraqi" data-placeholder-short="Name, e.g. Reem Aliraqi" autocomplete="off" maxlength="100">
+        <button class="btn btn-search" type="submit">Search</button>
+      </div>
+      <% ['university','department','course','expertise','interest'].forEach(k => { if (details[k]) { %>
+        <input type="hidden" name="<%= k %>" value="<%= details[k] %>" data-mirror="f-<%= k %>">
+      <% } }) %>
+    </form>
+  </div>
+</header>
+
+<main id="main" class="flex-grow-1">
+  <div class="container-xl py-4 py-lg-5">
+    <%- include('../partials/flash') %>
+
+    <section class="filter-panel mb-4" aria-labelledby="filters-heading">
+      <div class="d-flex align-items-center justify-content-between">
+        <h2 class="h6 mb-0" id="filters-heading">Filter the directory</h2>
+        <button class="btn btn-outline-secondary btn-sm d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#filterBody" aria-expanded="<%= details.activeCount ? 'true' : 'false' %>" aria-controls="filterBody">
+          <i class="bi bi-sliders me-1" aria-hidden="true"></i>Filters<% if (details.activeCount) { %> <span class="badge text-bg-primary ms-1"><%= details.activeCount %></span><% } %>
+        </button>
+      </div>
+      <div class="collapse d-md-block <%= details.activeCount ? 'show' : '' %>" id="filterBody">
+        <form method="get" action="/directory" class="pt-3" id="filter-form">
+          <% if (details.name) { %><input type="hidden" name="q" value="<%= details.name %>"><% } %>
+          <%- include('../partials/filters') %>
+        </form>
+      </div>
+    </section>
+
+    <div class="results-head d-flex flex-wrap align-items-center gap-2 mb-3" aria-live="polite">
+      <h2 class="h5 mb-0 me-2">
+        <% if (details.isEmpty()) { %>All faculty <span class="count"><%= total %></span>
+        <% } else { %><span class="count"><%= total %></span> <%= total === 1 ? 'result' : 'results' %><% } %>
+      </h2>
+      <% chips.forEach(c => { %>
+        <a class="filter-chip" href="<%= c.removeUrl %>" aria-label="Remove filter <%= c.label %>: <%= c.value %>">
+          <span class="filter-chip-label"><%= c.label %></span> <%= c.value %> <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </a>
+      <% }) %>
+      <% if (chips.length > 1) { %><a class="btn btn-link btn-sm px-1" href="/directory">Clear all</a><% } %>
+    </div>
+
+    <% if (results.length === 0) { %>
+      <div class="empty-state text-center" role="status">
+        <i class="bi bi-person-x empty-icon" aria-hidden="true"></i>
+        <h2 class="h4 mt-3">No results found</h2>
+        <p class="text-body-secondary mx-auto">No faculty member matches all of these criteria. Remove a filter or try a different spelling of the name.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <% if (chips.length) { %><a class="btn btn-outline-primary" href="<%= chips[chips.length - 1].removeUrl %>">Remove <%= chips[chips.length - 1].value.startsWith('“') ? chips[chips.length - 1].value : '“' + chips[chips.length - 1].value + '”' %></a><% } %>
+          <a class="btn btn-primary" href="/directory">Show all faculty</a>
+        </div>
+      </div>
+    <% } else { %>
+      <ul class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 g-lg-4 list-unstyled faculty-grid">
+        <% results.forEach(f => { %>
+          <li class="col">
+            <article class="card faculty-card h-100">
+              <div class="card-body">
+                <%- include('../partials/avatar', { faculty: f, size: 'md' }) %>
+                <div class="faculty-info">
+                <h3 class="faculty-name"><a class="stretched-link" href="/directory/<%= f.facultyId %><%= details.isEmpty() ? '' : '?back=' + encodeURIComponent(details.toQueryString()) %>"><%= f.name %></a></h3>
+                <p class="faculty-title"><%= f.designation %></p>
+                <p class="faculty-org"><%= f.departmentName %><br><span><%= f.universityName %></span></p>
+                <% if (f.expertise.length) { %>
+                  <ul class="tag-list" aria-label="Expertise">
+                    <% f.expertise.slice(0, 2).forEach(e => { %><li class="tag"><%= e.name %></li><% }) %>
+                  </ul>
+                <% } %>
+                </div>
+              </div>
+            </article>
+          </li>
+        <% }) %>
+      </ul>
+      <%- include('../partials/pagination') %>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

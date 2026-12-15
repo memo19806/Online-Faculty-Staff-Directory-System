@@ -1,0 +1,16 @@
+<header class="admin-band">
+  <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div>
+      <% if (locals.crumbs) { %>
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-1">
+          <% crumbs.forEach((c, i) => { %>
+            <% if (c.href) { %><li class="breadcrumb-item"><a href="<%= c.href %>"><%= c.label %></a></li>
+            <% } else { %><li class="breadcrumb-item active" aria-current="page"><%= c.label %></li><% } %>
+          <% }) %>
+        </ol></nav>
+      <% } %>
+      <h1 class="admin-title"><%= heading %></h1>
+    </div>
+    <% if (locals.actions) { %><div class="d-flex flex-wrap gap-2"><%- actions %></div><% } %>
+  </div>
+</header>

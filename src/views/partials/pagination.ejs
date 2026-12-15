@@ -1,0 +1,17 @@
+<% if (pages > 1) { %>
+<nav aria-label="Result pages" class="mt-4">
+  <ul class="pagination justify-content-center flex-wrap">
+    <li class="page-item <%= page <= 1 ? 'disabled' : '' %>">
+      <a class="page-link" href="<%= page > 1 ? pageUrl(page - 1) : '#' %>" <%- page <= 1 ? 'aria-disabled="true" tabindex="-1"' : '' %>><i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Previous page</span></a>
+    </li>
+    <% for (let n = 1; n <= pages; n++) { %>
+      <li class="page-item <%= n === page ? 'active' : '' %>">
+        <a class="page-link" href="<%= pageUrl(n) %>" <%- n === page ? 'aria-current="page"' : '' %>><%= n %></a>
+      </li>
+    <% } %>
+    <li class="page-item <%= page >= pages ? 'disabled' : '' %>">
+      <a class="page-link" href="<%= page < pages ? pageUrl(page + 1) : '#' %>" <%- page >= pages ? 'aria-disabled="true" tabindex="-1"' : '' %>><i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Next page</span></a>
+    </li>
+  </ul>
+</nav>
+<% } %>

@@ -1,0 +1,33 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<%- include('_header', { heading: 'Delete faculty member', crumbs: [{ label: 'Faculty records', href: '/admin/faculty' }, { label: faculty.name, href: '/admin/faculty/' + faculty.facultyId }, { label: 'Delete' }] }) %>
+
+<main id="main" class="flex-grow-1">
+  <div class="container-xl py-4">
+    <%- include('../partials/flash') %>
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <form class="card" method="post" action="/admin/faculty/<%= faculty.facultyId %>/delete">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <%- include('../partials/avatar', { faculty, size: 'md' }) %>
+              <div><strong><%= faculty.name %></strong><div class="small text-body-secondary"><%= faculty.designation %> · <%= faculty.departmentName %></div></div>
+            </div>
+            <p>This removes <%= faculty.name %> from the directory, with their courses, expertise and interests. This cannot be undone.</p>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="confirm" name="confirm" value="yes" required>
+              <label class="form-check-label" for="confirm">Yes, delete this faculty member</label>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+              <a class="btn btn-outline-secondary" href="/admin/faculty/<%= faculty.facultyId %>">Keep record</a>
+              <button class="btn btn-danger" type="submit"><i class="bi bi-trash3 me-1" aria-hidden="true"></i>Delete permanently</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<%- include('_header', {
+  heading: faculty.name,
+  crumbs: [{ label: 'Faculty records', href: '/admin/faculty' }, { label: faculty.name }],
+  actions: `<a class="btn btn-light" href="/admin/faculty/${faculty.facultyId}/edit"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</a><a class="btn btn-outline-light" href="/directory/${faculty.facultyId}"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Public profile</a>`
+}) %>
+
+<main id="main" class="flex-grow-1">
+  <div class="container-xl py-4">
+    <%- include('../partials/flash') %>
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <section class="card">
+          <div class="card-body p-4">
+            <div class="d-flex flex-column flex-sm-row gap-4 align-items-sm-center mb-4">
+              <%- include('../partials/avatar', { faculty, size: 'lg' }) %>
+              <div>
+                <h2 class="h4 mb-1"><%= faculty.name %></h2>
+                <p class="mb-0 text-body-secondary"><%= faculty.designation %></p>
+              </div>
+            </div>
+            <dl class="row detail-list mb-0">
+              <dt class="col-sm-4">Record ID</dt><dd class="col-sm-8 tnum"><%= faculty.facultyId %></dd>
+              <dt class="col-sm-4">Email</dt><dd class="col-sm-8 text-break"><a href="mailto:<%= faculty.email %>"><%= faculty.email %></a></dd>
+              <dt class="col-sm-4">Phone</dt><dd class="col-sm-8 tnum"><%= faculty.phoneNumber || 'Not listed' %></dd>
+              <dt class="col-sm-4">Department</dt><dd class="col-sm-8"><%= faculty.departmentName %></dd>
+              <dt class="col-sm-4">University</dt><dd class="col-sm-8"><%= faculty.universityName %></dd>
+              <dt class="col-sm-4">Courses taught</dt><dd class="col-sm-8"><%= faculty.courses.map(c => c.name).join(', ') || 'None' %></dd>
+              <dt class="col-sm-4">Expertise</dt><dd class="col-sm-8"><%= faculty.expertise.map(c => c.name).join(', ') || 'None' %></dd>
+              <dt class="col-sm-4">Professional interests</dt><dd class="col-sm-8"><%= faculty.interests.map(c => c.name).join(', ') || 'None' %></dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+      <div class="col-12 col-lg-4">
+        <section class="card danger-zone">
+          <div class="card-body p-4">
+            <h2 class="h6">Delete record</h2>
+            <p class="small text-body-secondary">Removes this person from the public directory. You’ll be asked to confirm.</p>
+            <a class="btn btn-outline-danger" href="/admin/faculty/<%= faculty.facultyId %>/delete" data-confirm-delete data-name="<%= faculty.name %>" data-action="/admin/faculty/<%= faculty.facultyId %>/delete"><i class="bi bi-trash3 me-1" aria-hidden="true"></i>Delete faculty member</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('_delete_modal') %>
+<%- include('../partials/footer') %>

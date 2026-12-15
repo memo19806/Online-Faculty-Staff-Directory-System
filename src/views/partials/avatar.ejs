@@ -1,0 +1,6 @@
+<% const size = locals.size || 'md'; %>
+<% if (faculty.photo) { %>
+  <img class="avatar avatar-<%= size %>" src="<%= faculty.photo %>" alt="" loading="lazy">
+<% } else { %>
+  <span class="avatar avatar-<%= size %> avatar-initials" aria-hidden="true"><%= faculty.initials %></span>
+<% } %>

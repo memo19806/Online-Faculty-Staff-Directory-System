@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-md navbar-dark site-nav" aria-label="Main">
+  <div class="container-xl">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/directory">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#fff"/><path d="M6 12 16 7l10 5-10 5-10-5Z" fill="#0b2545"/><path d="M10 15v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3-6-3Z" fill="#0b2545"/></svg>
+      <span>Faculty Directory</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="siteNav">
+      <ul class="navbar-nav ms-auto align-items-md-center gap-md-1">
+        <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/directory') ? 'active' : '' %>" <%- currentPath.startsWith('/directory') ? 'aria-current="page"' : '' %> href="/directory">Directory</a></li>
+        <% if (admin) { %>
+          <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/admin/faculty') ? 'active' : '' %>" href="/admin/faculty">Faculty records</a></li>
+          <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/admin/reference') ? 'active' : '' %>" href="/admin/reference">Reference data</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle me-1" aria-hidden="true"></i><%= admin.username %>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <form method="post" action="/admin/logout">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Sign out</button>
+                </form>
+              </li>
+            </ul>
+          </li>
+        <% } else { %>
+          <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/admin') ? 'active' : '' %>" href="/admin/login">Admin sign in</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

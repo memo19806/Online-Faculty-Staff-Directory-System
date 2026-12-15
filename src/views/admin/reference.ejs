@@ -1,0 +1,72 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<%- include('_header', { heading: 'Reference data' }) %>
+
+<main id="main" class="flex-grow-1">
+  <div class="container-xl py-4">
+    <%- include('../partials/flash') %>
+    <ul class="nav nav-pills ref-tabs mb-4 flex-nowrap overflow-auto">
+      <% Object.entries(types).forEach(([key, t]) => { %>
+        <li class="nav-item"><a class="nav-link text-nowrap <%= key === type ? 'active' : '' %>" <%- key === type ? 'aria-current="page"' : '' %> href="/admin/reference/<%= key %>"><%= t.label %></a></li>
+      <% }) %>
+    </ul>
+
+    <div class="row g-4">
+      <div class="col-12 col-lg-4 order-lg-2">
+        <form class="card" method="post" action="/admin/reference/<%= type %>" novalidate>
+          <div class="card-body p-4">
+            <h2 class="h5 mb-3">Add <%= def.singular %></h2>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <% if (type === 'departments') { %>
+              <div class="mb-3">
+                <label class="form-label" for="universityId">University</label>
+                <select class="form-select" id="universityId" name="universityId" required>
+                  <% universities.forEach(u => { %><option value="<%= u.universityId %>"><%= u.name %></option><% }) %>
+                </select>
+              </div>
+            <% } %>
+            <div class="mb-3">
+              <label class="form-label" for="ref-name">Name</label>
+              <input class="form-control <%= error ? 'is-invalid' : '' %>" id="ref-name" name="name" value="<%= value %>" maxlength="<%= type === 'universities' ? 150 : 100 %>" required aria-describedby="ref-error">
+              <div class="invalid-feedback" id="ref-error"><%= error || '' %></div>
+            </div>
+            <button class="btn btn-primary w-100" type="submit"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add</button>
+          </div>
+        </form>
+      </div>
+      <div class="col-12 col-lg-8 order-lg-1">
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <caption class="visually-hidden"><%= def.label %></caption>
+              <thead><tr>
+                <th scope="col">Name</th>
+                <% if (type === 'departments') { %><th scope="col" class="d-none d-sm-table-cell">University</th><% } %>
+                <th scope="col" class="text-end">Faculty</th>
+                <th scope="col" class="text-end"><span class="visually-hidden">Actions</span></th>
+              </tr></thead>
+              <tbody>
+                <% if (items.length === 0) { %><tr><td colspan="4" class="text-center text-body-secondary py-4">No <%= def.label.toLowerCase() %> yet. Add the first one.</td></tr><% } %>
+                <% items.forEach(item => { %>
+                  <tr>
+                    <td><%= item.name %><% if (type === 'departments') { %><div class="small text-body-secondary d-sm-none"><%= item.universityName %></div><% } %></td>
+                    <% if (type === 'departments') { %><td class="d-none d-sm-table-cell"><%= item.universityName %></td><% } %>
+                    <td class="text-end tnum"><%= item.usage %></td>
+                    <td class="text-end">
+                      <form method="post" action="/admin/reference/<%= type %>/<%= item.id %>/delete" class="d-inline" data-confirm="Delete “<%= item.name %>”?<%= item.usage && type !== 'universities' && type !== 'departments' ? ' It will be unlinked from ' + item.usage + ' faculty member(s).' : '' %>">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="Delete <%= item.name %>"><i class="bi bi-trash3" aria-hidden="true"></i></button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,63 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+
+<header class="profile-band">
+  <div class="container-xl">
+    <a class="back-link" href="<%= back %>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to <%= back === '/directory' ? 'directory' : 'results' %></a>
+    <div class="profile-head">
+      <%- include('../partials/avatar', { faculty, size: 'xl' }) %>
+      <div>
+        <h1 class="profile-name"><%= faculty.name %></h1>
+        <p class="profile-title"><%= faculty.designation %></p>
+        <p class="profile-org"><%= faculty.departmentName %> · <%= faculty.universityName %></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="flex-grow-1">
+  <div class="container-xl py-4 py-lg-5">
+    <div class="row g-4">
+      <aside class="col-12 col-lg-4 order-lg-2">
+        <section class="card profile-card" aria-labelledby="contact-heading">
+          <div class="card-body">
+            <h2 class="h5" id="contact-heading">Contact</h2>
+            <dl class="contact-list mb-0">
+              <dt><i class="bi bi-envelope" aria-hidden="true"></i><span class="visually-hidden">Email</span></dt>
+              <dd><a href="mailto:<%= faculty.email %>"><%= faculty.email %></a></dd>
+              <dt><i class="bi bi-telephone" aria-hidden="true"></i><span class="visually-hidden">Phone</span></dt>
+              <dd><% if (faculty.phoneNumber) { %><a class="tnum" href="tel:<%= faculty.phoneNumber.replace(/[^\d+]/g, '') %>"><%= faculty.phoneNumber %></a><% } else { %><span class="text-body-secondary">Not listed</span><% } %></dd>
+              <dt><i class="bi bi-building" aria-hidden="true"></i><span class="visually-hidden">Department</span></dt>
+              <dd><a href="/directory?department=<%= faculty.departmentId %>"><%= faculty.departmentName %></a></dd>
+              <dt><i class="bi bi-bank" aria-hidden="true"></i><span class="visually-hidden">University</span></dt>
+              <dd><a href="/directory?university=<%= faculty.universityId %>"><%= faculty.universityName %></a></dd>
+            </dl>
+          </div>
+        </section>
+      </aside>
+
+      <div class="col-12 col-lg-8 order-lg-1">
+        <% const groups = [
+          { id: 'courses', title: 'Courses taught', items: faculty.courses, param: 'course', none: 'No courses listed.' },
+          { id: 'expertise', title: 'Areas of expertise', items: faculty.expertise, param: 'expertise', none: 'No areas of expertise listed.' },
+          { id: 'interests', title: 'Professional interests', items: faculty.interests, param: 'interest', none: 'No professional interests listed.' },
+        ]; %>
+        <% groups.forEach(g => { %>
+          <section class="profile-section" aria-labelledby="<%= g.id %>-heading">
+            <h2 class="h5" id="<%= g.id %>-heading"><%= g.title %></h2>
+            <% if (g.items.length) { %>
+              <ul class="tag-list tag-list-lg">
+                <% g.items.forEach(i => { %><li><a class="tag tag-link" href="/directory?<%= g.param %>=<%= i.id %>" title="Find others: <%= i.name %>"><%= i.name %></a></li><% }) %>
+              </ul>
+            <% } else { %>
+              <p class="text-body-secondary mb-0"><%= g.none %></p>
+            <% } %>
+          </section>
+        <% }) %>
+        <p class="small text-body-secondary mt-4 mb-0"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Select any course, area or interest to find other faculty who share it.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
